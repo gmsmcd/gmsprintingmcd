@@ -2636,10 +2636,6 @@
         }
 
         function createChallanCopy(record, copyTitle) {
-            const currencySymbol = record.currency === 'USD' ? '$' : '\u09F3';
-            const totalAmount = parseFloat(record.totalAmount || 0);
-            const amountInWords = numberToWords(totalAmount) + ' ' + (record.currency === 'USD' ? 'Dollars' : 'Taka');
-
             let itemsHTML = '';
             if (record.items && record.items.length > 0) {
                 record.items.forEach((item, index) => {
@@ -2660,9 +2656,6 @@
                             <td>${item.kg ? parseFloat(item.kg).toFixed(2) : '-'}</td>
                             <td>${item.yds ? parseFloat(item.yds).toFixed(2) : '-'}</td>
                             <td>${item.bag || '-'}</td>
-                            <td class="rate-amount-col">${item.rate ? parseFloat(item.rate).toFixed(2) : '-'}</td>
-                            <td class="rate-amount-col">${item.amount ? parseFloat(item.amount).toFixed(2) : '-'}</td>
-                            <td class="rate-amount-col">${item.currency || record.currency}</td>
                             <td>${processLoss}</td>
                             <td>${item.remarks || '-'}</td>
                         </tr>`;
@@ -2706,7 +2699,6 @@
                         <p style="margin:2px 0;"><strong>Party:</strong> ${record.partyName || '-'}</p>
                         <p style="margin:2px 0;"><strong>Location:</strong> ${record.location || '-'}</p>
                         <p style="margin:2px 0;"><strong>Address:</strong> ${record.address || '-'}</p>
-                        <p style="margin:2px 0;"><strong>Currency:</strong> ${record.currency || '-'}</p>
                     </div>
                     <div>
                         <p style="margin:2px 0;"><strong>Gate Pass No:</strong> ${record.gatePassNo || '-'}</p>
@@ -2718,8 +2710,7 @@
                     <thead><tr>
                         <th>SL</th><th>Order No</th><th>Colour</th><th>Measurement</th>
                         <th>UoM</th><th>Row KG</th><th>Kg</th><th>Yds</th><th>Bag</th>
-                        <th class="rate-amount-col">Rate</th><th class="rate-amount-col">Amount</th>
-                        <th class="rate-amount-col">Currency</th><th>Process Loss</th><th>Remarks</th>
+                        <th>Process Loss</th><th>Remarks</th>
                     </tr></thead>
                     <tbody>${itemsHTML}</tbody>
                     <tfoot>
@@ -2729,20 +2720,11 @@
                             <td>${totalKg.toFixed(2)}</td>
                             <td>${totalYds.toFixed(2)}</td>
                             <td>${totalBag}</td>
-                            <td class="rate-amount-col"></td>
-                            <td class="rate-amount-col">${currencySymbol}${totalAmount.toFixed(2)}</td>
-                            <td class="rate-amount-col"></td>
                             <td>${avgProcessLoss}</td>
                             <td></td>
                         </tr>
                     </tfoot>
                 </table>
-                <div style="text-align:right; margin:8px 0; font-size:11px;">
-                    <p style="margin:0;"><strong>Total Amount: ${currencySymbol}${totalAmount.toFixed(2)}</strong></p>
-                </div>
-                <div style="margin:8px 0; font-size:11px;">
-                    <p style="margin:0;"><strong>Amount In Words:</strong> ${amountInWords}</p>
-                </div>
                 <div style="font-size:10px; margin:5px 0;">
                     <p style="margin:2px 0;"><strong>Item Description:</strong> ${record.itemDescription || '-'}</p>
                     <p style="margin:2px 0;"><strong>Challan Details:</strong> ${record.challanDetails || '-'}</p>
