@@ -1,0 +1,3330 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PRINTING MCD .GMS 2.0</title>
+    <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --primary-light: #dbeafe;
+            --secondary: #7c3aed;
+            --success: #059669;
+            --success-light: #d1fae5;
+            --warning: #d97706;
+            --warning-light: #fef3c7;
+            --danger: #dc2626;
+            --danger-light: #fee2e2;
+            --dark: #1e293b;
+            --gray-50: #f8fafc;
+            --gray-100: #f1f5f9;
+            --gray-200: #e2e8f0;
+            --gray-300: #cbd5e1;
+            --gray-400: #94a3b8;
+            --gray-500: #64748b;
+            --gray-600: #475569;
+            --gray-700: #334155;
+            --gray-800: #1e293b;
+            --gray-900: #0f172a;
+            --shadow-sm: 0 1px 2px 0 rgba(0,0,0,0.05);
+            --shadow: 0 1px 3px 0 rgba(0,0,0,0.1), 0 1px 2px -1px rgba(0,0,0,0.1);
+            --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -2px rgba(0,0,0,0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -4px rgba(0,0,0,0.1);
+            --shadow-xl: 0 20px 25px -5px rgba(0,0,0,0.1), 0 8px 10px -6px rgba(0,0,0,0.1);
+            --radius: 12px;
+            --radius-sm: 8px;
+            --radius-lg: 16px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--gray-100);
+            color: var(--gray-800);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* ====== LOGIN PAGE ====== */
+        .login-page {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 40%, #2563eb 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            overflow: hidden;
+        }
+
+        .login-page::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background:
+                radial-gradient(circle at 20% 50%, rgba(37, 99, 235, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(124, 58, 237, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 40% 80%, rgba(5, 150, 105, 0.08) 0%, transparent 50%);
+            animation: bgPulse 8s ease-in-out infinite alternate;
+        }
+
+        @keyframes bgPulse {
+            0% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+
+        .login-card {
+            background: rgba(255, 255, 255, 0.97);
+            backdrop-filter: blur(20px);
+            border-radius: 24px;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.3);
+            padding: 48px 40px;
+            width: 100%;
+            max-width: 460px;
+            position: relative;
+            z-index: 1;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            animation: slideInUp 0.7s ease-out;
+        }
+
+        @keyframes slideInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .company-logo-section { text-align: center; margin-bottom: 36px; }
+
+        .company-logo-section img {
+            width: 80px; height: 80px;
+            border-radius: 20px;
+            box-shadow: var(--shadow-lg);
+            margin-bottom: 16px;
+            object-fit: cover;
+        }
+
+        .company-title {
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--gray-900);
+            letter-spacing: -0.5px;
+        }
+
+        .company-subtitle {
+            font-size: 14px;
+            color: var(--gray-500);
+            margin-top: 4px;
+        }
+
+        .login-form { width: 100%; }
+
+        .input-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .input-label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--gray-600);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+        }
+
+        .login-input {
+            width: 100%;
+            padding: 14px 18px 14px 48px;
+            border: 2px solid var(--gray-200);
+            border-radius: var(--radius);
+            font-size: 15px;
+            transition: var(--transition);
+            background: var(--gray-50);
+            outline: none;
+        }
+
+        .login-input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+            background: #fff;
+        }
+
+        .login-input::placeholder { color: var(--gray-400); }
+
+        .input-icon {
+            position: absolute;
+            left: 16px;
+            bottom: 15px;
+            color: var(--gray-400);
+            font-size: 16px;
+            transition: var(--transition);
+        }
+
+        .input-group:focus-within .input-icon { color: var(--primary); }
+
+        .button-group {
+            margin-top: 28px;
+            display: flex;
+            gap: 12px;
+            flex-direction: column;
+        }
+
+        .login-btn {
+            padding: 14px 24px;
+            border: none;
+            border-radius: var(--radius);
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .login-btn-primary {
+            background: linear-gradient(135deg, var(--success), #10b981);
+            color: white;
+            box-shadow: 0 4px 14px rgba(5, 150, 105, 0.4);
+        }
+        .login-btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(5, 150, 105, 0.5);
+        }
+
+        .login-btn-secondary {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            box-shadow: 0 4px 14px rgba(37, 99, 235, 0.3);
+        }
+        .login-btn-secondary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.4);
+        }
+
+        .login-footer {
+            text-align: center;
+            margin-top: 28px;
+            padding-top: 20px;
+            border-top: 1px solid var(--gray-200);
+        }
+        .login-footer p { color: var(--gray-400); font-size: 12px; margin: 2px 0; }
+
+        /* ====== PASSWORD MODAL ====== */
+        .password-modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(4px);
+            z-index: 3000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .password-modal-content {
+            background: white;
+            padding: 36px;
+            border-radius: var(--radius-lg);
+            width: 90%;
+            max-width: 420px;
+            box-shadow: var(--shadow-xl);
+            animation: slideInUp 0.4s ease-out;
+        }
+
+        .modal-title {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--gray-900);
+            margin-bottom: 24px;
+            text-align: center;
+        }
+
+        .modal-buttons { display: flex; gap: 12px; margin-top: 24px; }
+
+        .modal-btn {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: var(--radius-sm);
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 14px;
+        }
+
+        .modal-btn-primary { background: var(--success); color: white; }
+        .modal-btn-secondary { background: var(--gray-400); color: white; }
+        .modal-btn:hover { transform: translateY(-1px); box-shadow: var(--shadow-md); }
+
+        /* ====== NAVIGATION ====== */
+        .top-nav {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 1000;
+            background: linear-gradient(135deg, var(--gray-900), var(--gray-800));
+            box-shadow: var(--shadow-lg);
+            display: none;
+            padding: 0 16px;
+        }
+
+        .nav-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            height: 60px;
+            gap: 4px;
+        }
+
+        .nav-brand {
+            color: white;
+            font-weight: 800;
+            font-size: 16px;
+            margin-right: 24px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            white-space: nowrap;
+        }
+
+        .nav-brand img {
+            width: 32px; height: 32px;
+            border-radius: 6px;
+        }
+
+        .nav-link {
+            color: rgba(255,255,255,0.7);
+            padding: 8px 16px;
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            border: none;
+            background: none;
+            white-space: nowrap;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            background: rgba(255,255,255,0.1);
+            color: white;
+        }
+
+        .nav-link.active { background: var(--primary); color: white; }
+
+        .nav-logout {
+            margin-left: auto;
+            background: rgba(220, 38, 38, 0.15);
+            color: #fca5a5;
+        }
+        .nav-logout:hover { background: var(--danger); color: white; }
+
+        /* ====== MAIN CONTENT ====== */
+        .main-content {
+            margin-top: 60px;
+            display: none;
+            max-width: 1400px;
+            margin-left: auto;
+            margin-right: auto;
+            padding: 24px 16px;
+        }
+
+        .page-section { display: none; }
+        .page-section.active { display: block; animation: fadeIn 0.3s ease-out; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ====== CARDS ====== */
+        .card {
+            background: white;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            margin-bottom: 24px;
+            border: 1px solid var(--gray-200);
+        }
+
+        .card-header {
+            padding: 20px 24px;
+            border-bottom: 1px solid var(--gray-100);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .card-header-icon {
+            width: 42px; height: 42px;
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .card-header h2 {
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--gray-800);
+        }
+
+        .card-header p {
+            font-size: 13px;
+            color: var(--gray-500);
+            margin-top: 2px;
+        }
+
+        .card-body { padding: 24px; }
+
+        /* ====== STAT CARDS ====== */
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .stat-card {
+            border-radius: var(--radius);
+            padding: 20px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .stat-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+
+        .stat-card::after {
+            content: '';
+            position: absolute;
+            top: -20px; right: -20px;
+            width: 80px; height: 80px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+        }
+
+        .stat-icon { font-size: 28px; margin-bottom: 12px; opacity: 0.9; }
+        .stat-value { font-size: 28px; font-weight: 800; margin-bottom: 4px; }
+        .stat-label { font-size: 13px; opacity: 0.85; font-weight: 500; }
+
+        .stat-blue { background: linear-gradient(135deg, #2563eb, #3b82f6); }
+        .stat-green { background: linear-gradient(135deg, #059669, #10b981); }
+        .stat-orange { background: linear-gradient(135deg, #d97706, #f59e0b); }
+        .stat-purple { background: linear-gradient(135deg, #7c3aed, #8b5cf6); }
+
+        /* ====== FORM STYLES ====== */
+        .form-section {
+            margin-bottom: 24px;
+            border: 1px solid var(--gray-200);
+            border-radius: var(--radius);
+            overflow: hidden;
+        }
+
+        .form-section-header {
+            padding: 14px 20px;
+            font-weight: 700;
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: default;
+        }
+
+        .form-section-header i { font-size: 16px; }
+
+        .section-blue { background: var(--primary-light); color: var(--primary-dark); border-bottom: 2px solid var(--primary); }
+        .section-green { background: var(--success-light); color: #065f46; border-bottom: 2px solid var(--success); }
+        .section-yellow { background: var(--warning-light); color: #92400e; border-bottom: 2px solid var(--warning); }
+        .section-red { background: var(--danger-light); color: #991b1b; border-bottom: 2px solid var(--danger); }
+        .section-purple { background: #ede9fe; color: #5b21b6; border-bottom: 2px solid var(--secondary); }
+
+        .form-section-body { padding: 20px; }
+
+        .form-grid {
+            display: grid;
+            gap: 16px;
+        }
+
+        .grid-2 { grid-template-columns: 1fr 1fr; }
+        .grid-3 { grid-template-columns: 1fr 1fr 1fr; }
+        .grid-4 { grid-template-columns: 1fr 1fr 1fr 1fr; }
+
+        .form-group { margin-bottom: 0; }
+
+        .form-label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--gray-600);
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .form-label .required { color: var(--danger); margin-left: 2px; }
+
+        .form-input, .form-select, .form-textarea {
+            width: 100%;
+            padding: 10px 14px;
+            border: 2px solid var(--gray-200);
+            border-radius: var(--radius-sm);
+            font-size: 14px;
+            transition: var(--transition);
+            background: white;
+            outline: none;
+            font-family: inherit;
+        }
+
+        .form-input:focus, .form-select:focus, .form-textarea:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .form-input::placeholder, .form-textarea::placeholder { color: var(--gray-400); }
+
+        .form-textarea { resize: vertical; min-height: 70px; }
+
+        /* ====== ADDRESS AUTO-SUGGEST ====== */
+        .address-wrapper { position: relative; }
+        .address-suggestions {
+            position: fixed;
+            background: white;
+            border: 2px solid var(--primary);
+            border-radius: var(--radius-sm);
+            max-height: 200px;
+            overflow-y: auto;
+            z-index: 99999;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.18), 0 2px 8px rgba(0,0,0,0.1);
+            display: none;
+        }
+        .address-suggestions.active { display: block; }
+        .address-suggestion-item {
+            padding: 9px 14px;
+            cursor: pointer;
+            font-size: 13px;
+            border-bottom: 1px solid var(--gray-100);
+            transition: background 0.15s;
+            color: var(--gray-700);
+            line-height: 1.4;
+        }
+        .address-suggestion-item:last-child { border-bottom: none; }
+        .address-suggestion-item:hover,
+        .address-suggestion-item.active {
+            background: var(--primary-light);
+            color: var(--primary-dark);
+            font-weight: 600;
+        }
+        .address-suggestion-item .match-highlight {
+            background: rgba(37, 99, 235, 0.15);
+            color: var(--primary-dark);
+            font-weight: 700;
+            border-radius: 2px;
+            padding: 0 1px;
+        }
+        .address-suggestion-count {
+            font-size: 11px;
+            color: var(--gray-400);
+            padding: 6px 14px;
+            background: var(--gray-50);
+            border-bottom: 1px solid var(--gray-200);
+            text-align: center;
+        }
+
+        /* ====== NUMBER BADGE ====== */
+        .number-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background: var(--gray-50);
+            border: 2px solid var(--gray-200);
+            border-radius: var(--radius-sm);
+            font-weight: 700;
+            font-size: 14px;
+            color: var(--gray-700);
+        }
+
+        .number-badge .badge-value {
+            color: var(--primary);
+            font-size: 15px;
+        }
+
+        /* ====== BUTTONS ====== */
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: var(--radius-sm);
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: inherit;
+        }
+
+        .btn:hover { transform: translateY(-1px); box-shadow: var(--shadow-md); }
+        .btn:active { transform: translateY(0); }
+
+        .btn-primary { background: var(--primary); color: white; }
+        .btn-success { background: var(--success); color: white; }
+        .btn-warning { background: var(--warning); color: white; }
+        .btn-danger { background: var(--danger); color: white; }
+        .btn-secondary { background: var(--gray-500); color: white; }
+        .btn-purple { background: var(--secondary); color: white; }
+        .btn-outline {
+            background: transparent;
+            color: var(--gray-600);
+            border: 2px solid var(--gray-300);
+        }
+        .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+
+        .btn-sm { padding: 6px 12px; font-size: 12px; }
+        .btn-lg { padding: 14px 28px; font-size: 16px; }
+
+        /* ====== ITEMS TABLE ====== */
+        .items-table-wrapper {
+            overflow-x: auto;
+            border-radius: var(--radius);
+            border: 1px solid var(--gray-200);
+        }
+
+        .items-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+            min-width: 1200px;
+        }
+
+        .items-table thead th {
+            background: var(--gray-800);
+            color: white;
+            padding: 10px 8px;
+            font-weight: 700;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+            text-align: center;
+        }
+
+        .items-table tbody td {
+            padding: 6px 4px;
+            border-bottom: 1px solid var(--gray-100);
+            vertical-align: middle;
+        }
+
+        .items-table tbody tr:hover { background: var(--gray-50); }
+
+        .items-table tfoot td {
+            padding: 12px 8px;
+            font-weight: 800;
+            font-size: 14px;
+        }
+
+        .table-input {
+            width: 100%;
+            padding: 6px 8px;
+            border: 1px solid var(--gray-200);
+            border-radius: 6px;
+            font-size: 13px;
+            transition: var(--transition);
+            outline: none;
+        }
+
+        .table-input:focus { border-color: var(--primary); box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.1); }
+
+        .table-select {
+            padding: 6px 8px;
+            border: 1px solid var(--gray-200);
+            border-radius: 6px;
+            font-size: 13px;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .table-select:focus { border-color: var(--primary); }
+
+        .remove-row-btn {
+            background: var(--danger);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            padding: 4px 8px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: var(--transition);
+        }
+
+        .remove-row-btn:hover { background: #b91c1c; }
+
+        .tfoot-green { background: linear-gradient(135deg, #059669, #10b981); color: white; }
+
+        /* ====== DROPDOWN FILTER SECTION (Recent Challans) ====== */
+        .filter-panel {
+            background: var(--gray-50);
+            border: 2px solid var(--gray-200);
+            border-radius: var(--radius);
+            padding: 24px;
+            margin-bottom: 20px;
+        }
+
+        .filter-title {
+            font-size: 16px;
+            font-weight: 800;
+            color: var(--gray-700);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .filter-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        .filter-group label {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--gray-500);
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .filter-group select, .filter-group input {
+            width: 100%;
+            padding: 10px 14px;
+            border: 2px solid var(--gray-200);
+            border-radius: var(--radius-sm);
+            font-size: 14px;
+            outline: none;
+            transition: var(--transition);
+            background: white;
+        }
+
+        .filter-group select:focus, .filter-group input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .filter-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        /* ====== RECORDS TABLE ====== */
+        .records-table-wrapper {
+            overflow-x: auto;
+            border-radius: var(--radius);
+            border: 1px solid var(--gray-200);
+        }
+
+        .records-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+
+        .records-table thead th {
+            background: var(--gray-800);
+            color: white;
+            padding: 12px 16px;
+            font-weight: 700;
+            text-align: left;
+            font-size: 13px;
+            white-space: nowrap;
+        }
+
+        .records-table tbody td {
+            padding: 10px 16px;
+            border-bottom: 1px solid var(--gray-100);
+        }
+
+        .records-table tbody tr:hover { background: var(--primary-light); }
+
+        .records-table tbody tr:nth-child(even) { background: var(--gray-50); }
+        .records-table tbody tr:nth-child(even):hover { background: var(--primary-light); }
+
+        /* ====== PAGINATION ====== */
+        .pagination-wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 0;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .pagination-info { font-size: 14px; color: var(--gray-500); font-weight: 600; }
+
+        .pagination-controls {
+            display: flex;
+            gap: 4px;
+        }
+
+        .page-btn {
+            min-width: 36px; height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--gray-200);
+            border-radius: var(--radius-sm);
+            background: white;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--gray-600);
+            transition: var(--transition);
+        }
+
+        .page-btn:hover { border-color: var(--primary); color: var(--primary); }
+        .page-btn.active { background: var(--primary); color: white; border-color: var(--primary); }
+        .page-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+        /* ====== NO DATA STATE ====== */
+        .no-data-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--gray-400);
+        }
+
+        .no-data-state i { font-size: 48px; margin-bottom: 16px; display: block; }
+        .no-data-state h3 { font-size: 18px; font-weight: 700; color: var(--gray-500); margin-bottom: 8px; }
+        .no-data-state p { font-size: 14px; }
+
+        /* ====== LOADING SPINNER ====== */
+        .loading-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(255,255,255,0.8);
+            backdrop-filter: blur(4px);
+            z-index: 5000;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .loading-overlay.active { display: flex; }
+
+        .spinner {
+            width: 48px; height: 48px;
+            border: 4px solid var(--gray-200);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        .loading-text { font-weight: 700; color: var(--gray-600); font-size: 15px; }
+
+        /* ====== DASHBOARD ====== */
+        .dash-filter {
+            display: grid;
+            grid-template-columns: 1fr 1fr 2fr auto;
+            gap: 12px;
+            align-items: end;
+        }
+
+        .quick-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+
+        /* ====== TOP PARTIES ====== */
+        .party-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            border-radius: var(--radius-sm);
+            margin-bottom: 8px;
+            border-left: 4px solid;
+        }
+
+        .party-rank {
+            width: 32px; height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 14px;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        /* ====== PRINT STYLES ====== */
+        @media print {
+            body * { visibility: hidden; }
+            .print-area, .print-area * { visibility: visible; }
+            .print-area {
+                position: absolute;
+                left: 0; top: 0;
+                width: 100%;
+            }
+            .no-print { display: none !important; }
+            .bill-copy {
+                page-break-after: always;
+                height: 100vh;
+                overflow: hidden;
+            }
+        }
+
+        .print-template {
+            background: white;
+            padding: 10px;
+            margin: 0;
+            border: 1px solid #333;
+            font-family: Times New Roman, sans-serif;
+            font-size: 12px;
+        }
+
+        .company-header { text-align: center; padding-bottom: 8px; margin-bottom: 10px; }
+        .company-logo { max-width: 80px; height: auto; }
+
+        .document-title {
+            font-size: 16px;
+            font-weight: bold;
+            margin: 8px 0;
+            text-align: center;
+        }
+
+        .info-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 10px;
+            margin: 8px 0;
+            font-size: 11px;
+        }
+
+        .signature-section {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+            padding-top: 10px;
+        }
+
+        .signature-box { text-align: center; width: 18%; }
+
+        .signature-line {
+            margin-top: 35px;
+            font-size: 10px;
+            padding-top: 8px;
+            border-top: 1px solid #333;
+        }
+
+        .print-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 10px 0;
+            font-size: 10px;
+        }
+
+        .print-table th, .print-table td {
+            border: 1px solid #333;
+            padding: 3px;
+            text-align: left;
+        }
+
+        .print-table th {
+            background-color: #f0f0f0;
+            font-weight: bold;
+            font-size: 9px;
+        }
+
+        .hide-in-challan { display: none; }
+
+        /* ====== RESPONSIVE ====== */
+        @media (max-width: 768px) {
+            .login-card { margin: 16px; padding: 28px 20px; }
+            .stat-grid { grid-template-columns: 1fr 1fr; }
+            .form-grid.grid-2, .form-grid.grid-3, .form-grid.grid-4 { grid-template-columns: 1fr; }
+            .dash-filter { grid-template-columns: 1fr; }
+            .nav-brand span { display: none; }
+            .filter-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 480px) {
+            .stat-grid { grid-template-columns: 1fr; }
+            .nav-inner { gap: 0; }
+            .nav-link { padding: 8px 10px; font-size: 12px; }
+            .nav-link span { display: none; }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- LOADING OVERLAY -->
+    <div id="loadingOverlay" class="loading-overlay">
+        <div class="spinner"></div>
+        <div class="loading-text">Loading data...</div>
+    </div>
+
+    <!-- LOGIN PAGE -->
+    <div id="loginPage" class="login-page">
+        <div class="login-card">
+            <div class="company-logo-section">
+                <img src="https://logic.gmsbd.com/platform/file_upload/company_details_1_5639_0.jpg" alt="Company Logo">
+                <div class="company-title">GMS COMPOSITE KNITTING IND LTD</div>
+                <div class="company-subtitle">Challan & Bill Management System</div>
+            </div>
+
+            <form class="login-form" onsubmit="handleLogin(event)">
+                <div class="input-group">
+                    <label class="input-label">User Name</label>
+                    <i class="fas fa-user input-icon"></i>
+                    <input type="text" id="username" class="login-input" placeholder="Enter your username" required>
+                </div>
+                <div class="input-group">
+                    <label class="input-label">Password</label>
+                    <i class="fas fa-lock input-icon"></i>
+                    <input type="password" id="password" class="login-input" placeholder="Enter your password" required>
+                </div>
+                <div class="button-group">
+                    <button type="submit" class="login-btn login-btn-primary">
+                        <i class="fas fa-sign-in-alt"></i> LOGIN
+                    </button>
+                    <button type="button" class="login-btn login-btn-secondary" onclick="showPasswordChangeModal()">
+                        <i class="fas fa-key"></i> Change Password
+                    </button>
+                </div>
+            </form>
+            <div class="login-footer">
+                <p>&copy; 2025 GMS Composite Knitting Ind Ltd. All rights reserved.</p>
+                <p>Developed By: S@ju.TM</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- PASSWORD CHANGE MODAL -->
+    <div id="passwordModal" class="password-modal">
+        <div class="password-modal-content">
+            <div class="modal-title"><i class="fas fa-key"></i> Change Password</div>
+            <form onsubmit="handlePasswordChange(event)">
+                <div class="input-group">
+                    <label class="input-label">Authorization Code</label>
+                    <input type="password" id="authCode" class="form-input" placeholder="Enter authorization code" required>
+                </div>
+                <div class="input-group">
+                    <label class="input-label">New Username</label>
+                    <input type="text" id="newUsername" class="form-input" placeholder="Enter new username" required>
+                </div>
+                <div class="input-group">
+                    <label class="input-label">New Password</label>
+                    <input type="password" id="newPassword" class="form-input" placeholder="Enter new password" required>
+                </div>
+                <div class="input-group">
+                    <label class="input-label">Confirm New Password</label>
+                    <input type="password" id="confirmPassword" class="form-input" placeholder="Confirm new password" required>
+                </div>
+                <div class="modal-buttons">
+                    <button type="submit" class="modal-btn modal-btn-primary">Update Password</button>
+                    <button type="button" class="modal-btn modal-btn-secondary" onclick="closePasswordModal()">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- TOP NAVIGATION -->
+    <nav class="top-nav no-print">
+        <div class="nav-inner">
+            <div class="nav-brand">
+                <img src="https://logic.gmsbd.com/platform/file_upload/company_details_1_5639_0.jpg" alt="">
+                <span>GMS MCD</span>
+            </div>
+            <button onclick="showPage('home')" class="nav-link active" data-page="home">
+                <i class="fas fa-home"></i> <span>Home</span>
+            </button>
+            <button onclick="showPage('challan')" class="nav-link" data-page="challan">
+                <i class="fas fa-file-alt"></i> <span>Create Challan</span>
+            </button>
+            <button onclick="showPage('recent')" class="nav-link" data-page="recent">
+                <i class="fas fa-chart-bar"></i> <span>Recent Challans & Bills</span>
+            </button>
+            <button onclick="logout()" class="nav-link nav-logout">
+                <i class="fas fa-sign-out-alt"></i> <span>Logout</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-content">
+
+        <!-- ====== HOME / DASHBOARD ====== -->
+        <div id="home" class="page-section active">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-header-icon" style="background: var(--primary);">
+                        <i class="fas fa-tachometer-alt"></i>
+                    </div>
+                    <div>
+                        <h2>Dashboard</h2>
+                        <p>Challan & Bill Management System Overview</p>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <!-- Dashboard Filter -->
+                    <div class="filter-panel" style="margin-bottom:24px;">
+                        <div class="filter-title"><i class="fas fa-filter"></i> Dashboard Filter</div>
+                        <div class="dash-filter">
+                            <div class="filter-group">
+                                <label>From Date</label>
+                                <input type="date" id="dashFromDate" onchange="updateDashboard()">
+                            </div>
+                            <div class="filter-group">
+                                <label>To Date</label>
+                                <input type="date" id="dashToDate" onchange="updateDashboard()">
+                            </div>
+                            <div class="filter-group">
+                                <label>Party Name</label>
+                                <input list="dashPartyList" type="text" id="dashPartyFilter" placeholder="All parties" oninput="updateDashboard()">
+                                <datalist id="dashPartyList"></datalist>
+                            </div>
+                            <div class="quick-btns">
+                                <button onclick="clearDashboardFilter()" class="btn btn-outline btn-sm"><i class="fas fa-times"></i> Clear</button>
+                                <button onclick="setDashboardToday()" class="btn btn-primary btn-sm"><i class="fas fa-calendar-day"></i> Today</button>
+                                <button onclick="setDashboardThisWeek()" class="btn btn-success btn-sm"><i class="fas fa-calendar-week"></i> Week</button>
+                                <button onclick="setDashboardThisMonth()" class="btn btn-warning btn-sm"><i class="fas fa-calendar"></i> Month</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Stats -->
+                    <div class="stat-grid">
+                        <div class="stat-card stat-blue">
+                            <div class="stat-icon"><i class="fas fa-clipboard-list"></i></div>
+                            <div class="stat-value" id="totalChallans">0</div>
+                            <div class="stat-label">Total Challans</div>
+                        </div>
+                        <div class="stat-card stat-green">
+                            <div class="stat-icon"><i class="fas fa-dollar-sign"></i></div>
+                            <div class="stat-value" id="totalAmountUSD">$0</div>
+                            <div class="stat-label">Total Amount (USD)</div>
+                        </div>
+                        <div class="stat-card stat-orange">
+                            <div class="stat-icon"><i class="fas fa-bangladeshi-taka-sign"></i></div>
+                            <div class="stat-value" id="totalAmountBDT">&#x09F3;0</div>
+                            <div class="stat-label">Total Amount (BDT)</div>
+                        </div>
+                        <div class="stat-card stat-purple">
+                            <div class="stat-icon"><i class="fas fa-building"></i></div>
+                            <div class="stat-value" id="uniqueParties">0</div>
+                            <div class="stat-label">Unique Parties</div>
+                        </div>
+                    </div>
+
+                    <!-- Top Parties & Recent Activity -->
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:24px; margin-bottom:24px;">
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="card-header-icon" style="background:var(--warning);">
+                                    <i class="fas fa-trophy"></i>
+                                </div>
+                                <div><h2>Top Parties</h2></div>
+                            </div>
+                            <div class="card-body" id="topPartiesContainer">
+                                <div class="no-data-state"><i class="fas fa-chart-pie"></i><h3>No data available</h3></div>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="card-header-icon" style="background:var(--primary);">
+                                    <i class="fas fa-clock"></i>
+                                </div>
+                                <div><h2>Recent Activity</h2></div>
+                            </div>
+                            <div class="card-body" id="recentActivityContainer">
+                                <div class="no-data-state"><i class="fas fa-history"></i><h3>No recent activity</h3></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Monthly Trend -->
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-header-icon" style="background:var(--secondary);">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <div><h2>Monthly Trend</h2></div>
+                        </div>
+                        <div class="card-body">
+                            <div class="records-table-wrapper">
+                                <table class="records-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Month</th>
+                                            <th style="text-align:center;">Challans</th>
+                                            <th style="text-align:right;">USD</th>
+                                            <th style="text-align:right;">BDT</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="monthlyTrendBody">
+                                        <tr><td colspan="4" class="no-data-state"><i class="fas fa-chart-bar"></i><h3>No data available</h3></td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ====== CREATE CHALLAN ====== -->
+        <div id="challan" class="page-section">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-header-icon" style="background:var(--primary);">
+                        <i class="fas fa-file-invoice"></i>
+                    </div>
+                    <div>
+                        <h2 id="challanPageTitle">Create New Challan</h2>
+                        <p>Fill in all required information to create a new challan and bill</p>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <!-- Number Display -->
+                    <div style="display:flex; gap:16px; margin-bottom:24px; flex-wrap:wrap;">
+                        <div class="number-badge">
+                            <i class="fas fa-hashtag" style="color:var(--primary);"></i>
+                            Challan No: <span class="badge-value" id="currentChallanNo">Loading...</span>
+                        </div>
+                        <div class="number-badge">
+                            <i class="fas fa-file-invoice-dollar" style="color:var(--success);"></i>
+                            Bill No: <span class="badge-value" id="currentBillNo">Loading...</span>
+                        </div>
+                    </div>
+
+                    <form onsubmit="handleChallanSubmit(event)" id="challanForm">
+                        <!-- Basic Information -->
+                        <div class="form-section">
+                            <div class="form-section-header section-blue">
+                                <i class="fas fa-info-circle"></i> Basic Information
+                            </div>
+                            <div class="form-section-body">
+                                <div class="form-grid grid-2">
+                                    <div class="form-group">
+                                        <label class="form-label">Date <span class="required">*</span></label>
+                                        <input type="date" id="challanDate" class="form-input" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Department</label>
+                                        <input list="departmentList" type="text" id="department" class="form-input" placeholder="Select or type department">
+                                        <datalist id="departmentList">
+                                            <option value="Narrow Fabrics Dyeing">
+                                            <option value="Washing">
+                                            <option value="Dyeing">
+                                        </datalist>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Party & Location Details -->
+                        <div class="form-section">
+                            <div class="form-section-header section-green">
+                                <i class="fas fa-building"></i> Party & Location Details
+                            </div>
+                            <div class="form-section-body">
+                                <div class="form-grid grid-2">
+                                    <div class="form-group">
+                                        <label class="form-label">Party Name <span class="required">*</span></label>
+                                        <input list="partyNameList" type="text" id="partyName" class="form-input" placeholder="Select or type party name" required>
+                                        <datalist id="partyNameList">
+                                            <option value="Gms Trims Ltd">
+                                            <option value="Air Trims">
+                                            <option value="Asia Linkage">
+                                            <option value="Asr Thread & Accessories Ltd.">
+                                            <option value="Blue Planet Sweater Ltd.">
+                                            <option value="Db Trims Ltd.">
+                                            <option value="Gazaria Elastic Industries Ltd.">
+                                            <option value="Globel Premium Accessories Ltd.">
+                                            <option value="HANGZHOU SUNSHINE TRIMS">
+                                            <option value="Hernest Label Ind.Ltd.">
+                                            <option value="Jist Industrial Co.Ltd.">
+                                            <option value="MACK TRIMS LTD.">
+                                            <option value="Mahhdir Textiles Industries">
+                                            <option value="MK Accessories">
+                                            <option value="MM KNITWEAR LTD.">
+                                            <option value="PANDORA ACCESSORIES LTD.">
+                                            <option value="Papyrus FastQ (BD) Ltd.">
+                                            <option value="R.K.Garments Accessories Ind. Ltd.">
+                                            <option value="RAHIM TEXTILE MILLS LIMITED">
+                                            <option value="STANDARD NARROW FABRICS">
+                                            <option value="TAZRIYAN ACCESSORIES">
+                                            <option value="The Moon Trade">
+                                            <option value="TRIMSNET BANGLADESH">
+                                            <option value="URMI GARMENTS LTD.">
+                                            <option value="Texas Packages & Accessories Ltd.">
+                                        </datalist>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Location</label>
+                                        <input list="locationList" type="text" id="location" class="form-input" placeholder="Select or type location">
+                                        <datalist id="locationList">
+                                            <option value="In House">
+                                            <option value="Out Side">
+                                        </datalist>
+                                    </div>
+                                </div>
+                                <div class="form-group" style="margin-top:16px;">
+                                    <label class="form-label">Address</label>
+                                    <div class="address-wrapper">
+                                        <textarea id="address" class="form-textarea" rows="2" placeholder="Start typing to see suggestions..." autocomplete="off"></textarea>
+                                        <div class="address-suggestions" id="addressSuggestions"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Transport Details -->
+                        <div class="form-section">
+                            <div class="form-section-header section-yellow">
+                                <i class="fas fa-truck"></i> Transport Details
+                            </div>
+                            <div class="form-section-body">
+                                <div class="form-grid grid-3">
+                                    <div class="form-group">
+                                        <label class="form-label">Gate Pass No</label>
+                                        <input type="text" id="gatePassNo" class="form-input" placeholder="Enter gate pass number">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Transport No</label>
+                                        <input type="text" id="transportNo" class="form-input" placeholder="Enter transport number">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Driver's Name</label>
+                                        <input type="text" id="driverName" class="form-input" placeholder="Enter driver's name">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Item Description & Details -->
+                        <div class="form-section">
+                            <div class="form-section-header section-purple">
+                                <i class="fas fa-tags"></i> Item Description & Details
+                            </div>
+                            <div class="form-section-body">
+                                <div class="form-grid grid-2">
+                                    <div class="form-group">
+                                        <label class="form-label">Item Description / Elastic Type</label>
+                                        <input list="elasticTypeList" type="text" id="itemDescription" class="form-input" placeholder="Select or type elastic type/description">
+                                        <datalist id="elasticTypeList">
+                                            <option value="Crochet Elastic">
+                                            <option value="Ribbon Elastic">
+                                        </datalist>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Challan Details</label>
+                                        <textarea id="challanDetails" class="form-textarea" rows="2" placeholder="Enter additional challan details, notes, or special instructions"></textarea>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Item Details Table -->
+                        <div class="form-section">
+                            <div class="form-section-header section-red">
+                                <i class="fas fa-table"></i> Item Details
+                            </div>
+                            <div class="form-section-body" style="padding:12px;">
+                                <div class="items-table-wrapper">
+                                    <table class="items-table" id="itemsTable">
+                                        <thead>
+                                            <tr>
+                                                <th>SL</th>
+                                                <th>Order No</th>
+                                                <th>Colour</th>
+                                                <th>Measurement</th>
+                                                <th>UoM</th>
+                                                <th>Row KG</th>
+                                                <th>Kg</th>
+                                                <th>Yds</th>
+                                                <th>Bag</th>
+                                                <th>Rate</th>
+                                                <th>Amount</th>
+                                                <th>Currency</th>
+                                                <th>Process Loss</th>
+                                                <th>Remarks</th>
+                                                <th>Action</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="itemsTableBody">
+                                            <tr>
+                                                <td style="text-align:center;">1</td>
+                                                <td><input type="text" class="table-input" placeholder="Order No"></td>
+                                                <td><input type="text" class="table-input" placeholder="Colour"></td>
+                                                <td><input type="text" class="table-input" placeholder="Measurement"></td>
+                                                <td>
+                                                    <select class="table-select uom-select" onchange="calculateAmount(this)" style="width:100%;">
+                                                        <option value="">UoM</option>
+                                                        <option value="kg">Kg</option>
+                                                        <option value="yds">Yds</option>
+                                                        <option value="sample">Sample</option>
+                                                        <option value="pcs">Pcs</option>
+                                                        <option value="mtr">Mtr</option>
+                                                    </select>
+                                                </td>
+                                                <td><input type="number" step="0.01" class="table-input rowkg-input" placeholder="0.00" oninput="calculateProcessLoss(this)"></td>
+                                                <td><input type="number" step="0.01" class="table-input kg-input" placeholder="0.00" oninput="calculateAmount(this)"></td>
+                                                <td><input type="number" step="0.01" class="table-input yds-input" placeholder="0.00" oninput="calculateAmount(this)"></td>
+                                                <td><input type="number" class="table-input bag-input" placeholder="0" oninput="calculateTotal()"></td>
+                                                <td><input type="number" step="0.01" class="table-input rate-input" placeholder="0.00" oninput="calculateAmount(this)"></td>
+                                                <td><input type="number" step="0.01" class="table-input amount-input" placeholder="0.00" readonly></td>
+                                                <td>
+                                                    <select class="table-select currency-select" onchange="updateRowCurrency(this)" style="width:100%;">
+                                                        <option value="USD">USD</option>
+                                                        <option value="BDT">BDT</option>
+                                                    </select>
+                                                </td>
+                                                <td><input type="text" class="table-input processloss-input" placeholder="0.00%" readonly style="background:#f0fdf4;color:#059669;font-weight:700;"></td>
+                                                <td><input type="text" class="table-input remarks-input" placeholder="Remarks"></td>
+                                                <td><button type="button" class="remove-row-btn" onclick="removeRow(this)"><i class="fas fa-trash"></i></button></td>
+                                            </tr>
+                                        </tbody>
+                                        <tfoot>
+                                            <tr class="tfoot-green">
+                                                <td colspan="5" style="text-align:center;"><strong>GRAND TOTAL</strong></td>
+                                                <td style="text-align:center;"><strong><span id="totalRowKg">0.00</span></strong></td>
+                                                <td style="text-align:center;"><strong><span id="totalKg">0.00</span></strong></td>
+                                                <td style="text-align:center;"><strong><span id="totalYds">0.00</span></strong></td>
+                                                <td style="text-align:center;"><strong><span id="totalBag">0</span></strong></td>
+                                                <td style="text-align:center;"><strong>-</strong></td>
+                                                <td style="text-align:center;"><strong><span id="currencySymbol">$</span><span id="totalAmount">0.00</span></strong></td>
+                                                <td style="text-align:center;">
+                                                    <select id="currencySelect" class="table-select" onchange="updateCurrency()" style="background:rgba(255,255,255,0.2);color:white;border-color:rgba(255,255,255,0.3);">
+                                                        <option value="USD" style="color:#333;">USD ($)</option>
+                                                        <option value="BDT" style="color:#333;">BDT (&#x09F3;)</option>
+                                                    </select>
+                                                </td>
+                                                <td style="text-align:center;"><strong><span id="avgProcessLoss">0.00</span>%</strong></td>
+                                                <td style="text-align:center;"><strong>-</strong></td>
+                                                <td></td>
+                                            </tr>
+                                        </tfoot>
+                                    </table>
+                                </div>
+                                <div style="margin-top:12px;">
+                                    <button type="button" onclick="addNewRow()" class="btn btn-success btn-sm">
+                                        <i class="fas fa-plus"></i> Add New Item
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Submit Buttons -->
+                        <div style="margin-top:24px; display:flex; gap:12px; flex-wrap:wrap;">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <i class="fas fa-save"></i> Create Challan & Bill
+                            </button>
+                            <button type="button" onclick="resetForm()" class="btn btn-secondary btn-lg">
+                                <i class="fas fa-redo"></i> Reset Form
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- ====== RECENT CHALLANS & BILLS (DROPDOWN FILTER) ====== -->
+        <div id="recent" class="page-section">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-header-icon" style="background:var(--secondary);">
+                        <i class="fas fa-chart-bar"></i>
+                    </div>
+                    <div>
+                        <h2>Recent Challans & Bills</h2>
+                        <p>Select filters and click "Show Data" to load records</p>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <!-- DROPDOWN FILTER PANEL -->
+                    <div class="filter-panel">
+                        <div class="filter-title"><i class="fas fa-filter"></i> Filter & Search Records</div>
+                        <div class="filter-grid">
+                            <div class="filter-group">
+                                <label><i class="fas fa-calendar"></i> Year</label>
+                                <select id="filterYear" onchange="onFilterChange()">
+                                    <option value="">All Years</option>
+                                </select>
+                            </div>
+                            <div class="filter-group">
+                                <label><i class="fas fa-calendar-alt"></i> Month</label>
+                                <select id="filterMonth" onchange="onFilterChange()">
+                                    <option value="">All Months</option>
+                                    <option value="01">January</option>
+                                    <option value="02">February</option>
+                                    <option value="03">March</option>
+                                    <option value="04">April</option>
+                                    <option value="05">May</option>
+                                    <option value="06">June</option>
+                                    <option value="07">July</option>
+                                    <option value="08">August</option>
+                                    <option value="09">September</option>
+                                    <option value="10">October</option>
+                                    <option value="11">November</option>
+                                    <option value="12">December</option>
+                                </select>
+                            </div>
+                            <div class="filter-group">
+                                <label><i class="fas fa-building"></i> Party Name</label>
+                                <select id="filterParty">
+                                    <option value="">All Parties</option>
+                                </select>
+                            </div>
+                            <div class="filter-group">
+                                <label><i class="fas fa-search"></i> Search</label>
+                                <input type="text" id="searchInput" placeholder="Challan No, Bill No, Party..." oninput="onFilterChange()">
+                            </div>
+                            <div class="filter-group">
+                                <label><i class="fas fa-calendar-day"></i> From Date</label>
+                                <input type="date" id="fromDate" onchange="onFilterChange()">
+                            </div>
+                            <div class="filter-group">
+                                <label><i class="fas fa-calendar-day"></i> To Date</label>
+                                <input type="date" id="toDate" onchange="onFilterChange()">
+                            </div>
+                        </div>
+                        <div class="filter-actions">
+                            <button onclick="loadFilteredRecords()" class="btn btn-primary">
+                                <i class="fas fa-eye"></i> Show Data
+                            </button>
+                            <button onclick="clearAllFilters()" class="btn btn-outline">
+                                <i class="fas fa-times"></i> Clear All Filters
+                            </button>
+                            <button onclick="setTodayFilter()" class="btn btn-primary btn-sm">
+                                <i class="fas fa-calendar-day"></i> Today
+                            </button>
+                            <button onclick="setThisWeekFilter()" class="btn btn-success btn-sm">
+                                <i class="fas fa-calendar-week"></i> This Week
+                            </button>
+                            <button onclick="setThisMonthFilter()" class="btn btn-warning btn-sm">
+                                <i class="fas fa-calendar"></i> This Month
+                            </button>
+                            <button onclick="exportToExcel()" class="btn btn-purple btn-sm">
+                                <i class="fas fa-file-excel"></i> Export to Excel
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- RECORDS TABLE (Initially Empty) -->
+                    <div id="recordsTableContainer">
+                        <div class="no-data-state">
+                            <i class="fas fa-filter"></i>
+                            <h3>Select filters and click "Show Data"</h3>
+                            <p>Choose Year, Month, Party, or Date range to view records</p>
+                        </div>
+                    </div>
+
+                    <!-- PAGINATION -->
+                    <div id="paginationContainer" class="pagination-wrapper" style="display:none;">
+                        <div class="pagination-info" id="paginationInfo"></div>
+                        <div class="pagination-controls" id="paginationControls"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PRINT TEMPLATE -->
+    <div id="printTemplate" class="print-area" style="display: none;">
+        <div class="print-template">
+            <div class="company-header">
+                <div style="display: flex; align-items: center; justify-content: center; gap: 15px;">
+                    <img src="https://logic.gmsbd.com/platform/file_upload/company_details_1_5639_0.jpg" alt="Company Logo" class="company-logo" style="margin: 0;">
+                    <div style="text-align: left;">
+                        <h2 style="margin: 0; font-size: 18px;">GMS COMPOSITE KNITTING IND LTD</h2>
+                        <p style="margin: 5px 0 0 0; font-size: 12px;">Sardagonj, Kashimpur, Gazipur</p>
+                    </div>
+                </div>
+            </div>
+            <div class="document-title" id="printDocumentTitle">CHALLAN</div>
+            <div class="info-section">
+                <div>
+                    <p style="margin: 2px 0;"><strong>Challan No:</strong> <span id="printChallanNo"></span></p>
+                    <p style="margin: 2px 0;"><strong>Bill No:</strong> <span id="printBillNo"></span></p>
+                    <p style="margin: 2px 0;"><strong>Date:</strong> <span id="printDate"></span></p>
+                    <p style="margin: 2px 0;"><strong>Department:</strong> <span id="printDepartment"></span></p>
+                </div>
+                <div>
+                    <p style="margin: 2px 0;"><strong>Party:</strong> <span id="printPartyName"></span></p>
+                    <p style="margin: 2px 0;"><strong>Location:</strong> <span id="printLocation"></span></p>
+                    <p style="margin: 2px 0;"><strong>Address:</strong> <span id="printAddress"></span></p>
+                    <p style="margin: 2px 0;"><strong>Currency:</strong> <span id="printCurrency"></span></p>
+                </div>
+                <div>
+                    <p style="margin: 2px 0;"><strong>Gate Pass No:</strong> <span id="printGatePassNo"></span></p>
+                    <p style="margin: 2px 0;"><strong>Transport No:</strong> <span id="printTransportNo"></span></p>
+                    <p style="margin: 2px 0;"><strong>Driver:</strong> <span id="printDriverName"></span></p>
+                </div>
+            </div>
+            <table class="print-table" id="printItemsTable">
+                <thead>
+                    <tr>
+                        <th>SL</th>
+                        <th>Order No</th>
+                        <th>Colour</th>
+                        <th>Measurement</th>
+                        <th>UoM</th>
+                        <th>Row KG</th>
+                        <th>Kg</th>
+                        <th>Yds</th>
+                        <th>Bag</th>
+                        <th class="rate-amount-col">Rate</th>
+                        <th class="rate-amount-col">Amount</th>
+                        <th class="rate-amount-col">Currency</th>
+                        <th>Process Loss</th>
+                        <th>Remarks</th>
+                    </tr>
+                </thead>
+                <tbody id="printItemsTableBody"></tbody>
+                <tfoot id="printTableFooter">
+                    <tr style="font-weight: bold;">
+                        <td colspan="5" style="text-align: center;">GRAND TOTAL</td>
+                        <td id="printTotalRowKg">0.00</td>
+                        <td id="printTotalKg">0.00</td>
+                        <td id="printTotalYds">0.00</td>
+                        <td id="printTotalBag">0</td>
+                        <td class="rate-amount-col"></td>
+                        <td class="rate-amount-col" id="printGrandTotalAmount"></td>
+                        <td class="rate-amount-col"></td>
+                        <td id="printAvgProcessLoss">0.00%</td>
+                        <td></td>
+                    </tr>
+                </tfoot>
+            </table>
+            <div style="text-align: right; margin: 8px 0; font-size: 11px;">
+                <p class="rate-amount-col" style="margin: 0;"><strong>Total Amount: <span id="printTotalAmount"></span></strong></p>
+            </div>
+            <div id="amountInWordsSection" class="rate-amount-col" style="margin: 8px 0; font-size: 11px; display: none;">
+                <p style="margin: 0;"><strong>Amount In Words:</strong> <span id="printAmountInWords"></span></p>
+            </div>
+            <div style="font-size: 10px; margin: 5px 0;">
+                <p style="margin: 2px 0;"><strong>Item Description:</strong> <span id="printItemDescription"></span></p>
+                <p style="margin: 2px 0;"><strong>Challan Details:</strong> <span id="printChallanDetails"></span></p>
+            </div>
+            <div class="signature-section">
+                <div class="signature-box"><div class="signature-line">Prepared by</div></div>
+                <div class="signature-box"><div class="signature-line">Receiver's Signature</div></div>
+                <div class="signature-box"><div class="signature-line">Checked by</div></div>
+                <div class="signature-box"><div class="signature-line">AGM MCD</div></div>
+                <div class="signature-box"><div class="signature-line">Approved by</div></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ====== FIREBASE CONFIG ======
+        const firebaseConfig = {
+            databaseURL: "https://inventory-management-f47b0-default-rtdb.firebaseio.com/"
+        };
+
+        // ====== GLOBAL VARIABLES ======
+        let currentChallanNumber = '';
+        let currentBillNumber = '';
+        let rowCounter = 1;
+        let allRecords = [];
+        let filteredRecords = [];
+        let editingRecordId = null;
+        let isLoggedIn = false;
+
+        // Pagination
+        const RECORDS_PER_PAGE = 15;
+        let currentPage = 1;
+        let totalFilteredRecords = 0;
+
+        // Login credentials
+        let loginCredentials = {
+            username: localStorage.getItem('app_username') || 'admin',
+            password: localStorage.getItem('app_password') || 'admin123'
+        };
+
+        // ====== INIT ======
+        document.addEventListener('DOMContentLoaded', function() {
+            checkLoginStatus();
+        });
+
+        function checkLoginStatus() {
+            const loginStatus = sessionStorage.getItem('isLoggedIn');
+            if (loginStatus === 'true') {
+                isLoggedIn = true;
+                hideLoginPage();
+                initializeApp();
+            } else {
+                showLoginPage();
+            }
+        }
+
+        function showLoginPage() {
+            document.getElementById('loginPage').style.display = 'flex';
+            document.querySelector('.top-nav').style.display = 'none';
+            document.querySelector('.main-content').style.display = 'none';
+        }
+
+        function hideLoginPage() {
+            document.getElementById('loginPage').style.display = 'none';
+            document.querySelector('.top-nav').style.display = 'block';
+            document.querySelector('.main-content').style.display = 'block';
+        }
+
+        function initializeApp() {
+            generateUniqueNumbers();
+            setCurrentDate();
+            loadAllRecordsSilent(); // Load records silently for dashboard only
+            initializeDashboard();
+            populateFilterDropdowns(); // Populate dropdown options
+        }
+
+        // ====== LOGIN ======
+        function handleLogin(event) {
+            event.preventDefault();
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+
+            if (username === loginCredentials.username && password === loginCredentials.password) {
+                isLoggedIn = true;
+                sessionStorage.setItem('isLoggedIn', 'true');
+                hideLoginPage();
+                initializeApp();
+                document.getElementById('username').value = '';
+                document.getElementById('password').value = '';
+                setTimeout(() => {
+                    alert('Successfully logged in!\n\nWelcome to GMS Composite Knitting Inventory System');
+                }, 300);
+            } else {
+                alert('Wrong username or password!\n\nPlease enter correct credentials.');
+                document.getElementById('password').value = '';
+            }
+        }
+
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                isLoggedIn = false;
+                sessionStorage.removeItem('isLoggedIn');
+                showLoginPage();
+                resetForm();
+                allRecords = [];
+                dashboardData = [];
+                // Clear the recent table
+                document.getElementById('recordsTableContainer').innerHTML = `
+                    <div class="no-data-state">
+                        <i class="fas fa-filter"></i>
+                        <h3>Select filters and click "Show Data"</h3>
+                        <p>Choose Year, Month, Party, or Date range to view records</p>
+                    </div>`;
+                document.getElementById('paginationContainer').style.display = 'none';
+            }
+        }
+
+        // ====== PASSWORD CHANGE ======
+        function showPasswordChangeModal() {
+            document.getElementById('passwordModal').style.display = 'flex';
+        }
+
+        function closePasswordModal() {
+            document.getElementById('passwordModal').style.display = 'none';
+            document.getElementById('authCode').value = '';
+            document.getElementById('newUsername').value = '';
+            document.getElementById('newPassword').value = '';
+            document.getElementById('confirmPassword').value = '';
+        }
+
+        function handlePasswordChange(event) {
+            event.preventDefault();
+            const authCode = document.getElementById('authCode').value;
+            const newUsername = document.getElementById('newUsername').value;
+            const newPassword = document.getElementById('newPassword').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+
+            if (authCode !== '290144') {
+                alert('You do not have permission!\n\nEnter the correct authorization code.');
+                return;
+            }
+            if (newPassword !== confirmPassword) {
+                alert('Passwords do not match!\n\nPlease enter the same password twice.');
+                return;
+            }
+            if (newPassword.length < 4) {
+                alert('Password is too short!\n\nEnter at least 4 characters.');
+                return;
+            }
+            if (newUsername.length < 3) {
+                alert('Username is too short!\n\nEnter at least 3 characters.');
+                return;
+            }
+
+            loginCredentials.username = newUsername;
+            loginCredentials.password = newPassword;
+            localStorage.setItem('app_username', newUsername);
+            localStorage.setItem('app_password', newPassword);
+            closePasswordModal();
+            alert('Password changed successfully!\n\nNew Username: ' + newUsername + '\nNew Password has been set\n\nUse the new credentials for next login.');
+        }
+
+        // ====== GENERATE UNIQUE NUMBERS ======
+        async function generateUniqueNumbers() {
+            const currentYear = new Date().getFullYear();
+            try {
+                const countersResponse = await fetch(`${firebaseConfig.databaseURL}/counters.json`);
+                let countersData = await countersResponse.json();
+
+                if (!countersData) {
+                    countersData = { challanCounter: 1, billCounter: 1 };
+                    await fetch(`${firebaseConfig.databaseURL}/counters.json`, {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(countersData)
+                    });
+                }
+
+                const challanCounter = countersData.challanCounter || 1;
+                const billCounter = countersData.billCounter || 1;
+
+                currentChallanNumber = `CH-${currentYear}-${challanCounter.toString().padStart(6, '0')}`;
+                currentBillNumber = `BILL-${currentYear}-${billCounter.toString().padStart(6, '0')}`;
+
+                document.getElementById('currentChallanNo').textContent = currentChallanNumber;
+                document.getElementById('currentBillNo').textContent = currentBillNumber;
+            } catch (error) {
+                console.error('Error loading counters:', error);
+                let challanCounter = parseInt(localStorage.getItem('challanCounter') || '1');
+                let billCounter = parseInt(localStorage.getItem('billCounter') || '1');
+                currentChallanNumber = `CH-${currentYear}-${challanCounter.toString().padStart(6, '0')}`;
+                currentBillNumber = `BILL-${currentYear}-${billCounter.toString().padStart(6, '0')}`;
+                document.getElementById('currentChallanNo').textContent = currentChallanNumber;
+                document.getElementById('currentBillNo').textContent = currentBillNumber;
+            }
+        }
+
+        function setCurrentDate() {
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('challanDate').value = today;
+        }
+
+        // ====== SAVE TO FIREBASE ======
+        async function saveToFirebase(data) {
+            try {
+                const response = await fetch(`${firebaseConfig.databaseURL}/challans.json`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+                if (response.ok) {
+                    try {
+                        const countersResponse = await fetch(`${firebaseConfig.databaseURL}/counters.json`);
+                        let countersData = await countersResponse.json();
+                        if (!countersData) countersData = { challanCounter: 1, billCounter: 1 };
+                        countersData.challanCounter = (countersData.challanCounter || 1) + 1;
+                        countersData.billCounter = (countersData.billCounter || 1) + 1;
+                        await fetch(`${firebaseConfig.databaseURL}/counters.json`, {
+                            method: 'PUT',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(countersData)
+                        });
+                        localStorage.setItem('challanCounter', countersData.challanCounter.toString());
+                        localStorage.setItem('billCounter', countersData.billCounter.toString());
+                    } catch (counterError) {
+                        console.error('Error updating counters:', counterError);
+                        let challanCounter = parseInt(localStorage.getItem('challanCounter') || '1');
+                        let billCounter = parseInt(localStorage.getItem('billCounter') || '1');
+                        localStorage.setItem('challanCounter', (challanCounter + 1).toString());
+                        localStorage.setItem('billCounter', (billCounter + 1).toString());
+                    }
+                    return true;
+                }
+                return false;
+            } catch (error) {
+                console.error('Error saving to Firebase:', error);
+                return false;
+            }
+        }
+
+        async function updateRecord(recordId, data) {
+            try {
+                const response = await fetch(`${firebaseConfig.databaseURL}/challans/${recordId}.json`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+                return response.ok;
+            } catch (error) {
+                console.error('Error updating record:', error);
+                return false;
+            }
+        }
+
+        // ====== LOAD ALL RECORDS SILENTLY (for Dashboard) ======
+        async function loadAllRecordsSilent() {
+            try {
+                const response = await fetch(`${firebaseConfig.databaseURL}/challans.json`);
+                const data = await response.json();
+                allRecords = [];
+                if (data) {
+                    Object.keys(data).forEach(key => {
+                        allRecords.push({ id: key, ...data[key] });
+                    });
+                }
+                populatePartyList();
+                updateDashboard();
+                populateFilterDropdowns();
+            } catch (error) {
+                console.error('Error loading records:', error);
+            }
+        }
+
+        // ====== POPULATE FILTER DROPDOWNS ======
+        function populateFilterDropdowns() {
+            // Populate Years
+            const yearSet = new Set();
+            const currentYear = new Date().getFullYear();
+            for (let y = currentYear; y >= currentYear - 5; y--) yearSet.add(y);
+            allRecords.forEach(r => {
+                if (r.date) yearSet.add(new Date(r.date).getFullYear());
+            });
+            const yearSelect = document.getElementById('filterYear');
+            const currentYearVal = yearSelect.value;
+            yearSelect.innerHTML = '<option value="">All Years</option>';
+            [...yearSet].sort((a, b) => b - a).forEach(y => {
+                yearSelect.innerHTML += `<option value="${y}">${y}</option>`;
+            });
+            yearSelect.value = currentYearVal;
+
+            // Populate Parties
+            const uniqueParties = [...new Set(allRecords.map(r => r.partyName).filter(n => n))].sort();
+            const partySelect = document.getElementById('filterParty');
+            const currentPartyVal = partySelect.value;
+            partySelect.innerHTML = '<option value="">All Parties</option>';
+            uniqueParties.forEach(p => {
+                partySelect.innerHTML += `<option value="${p}">${p}</option>`;
+            });
+            partySelect.value = currentPartyVal;
+        }
+
+        function onFilterChange() {
+            // Auto-filter if user wants - but main loading happens on "Show Data" click
+            // We can optionally update party dropdown when year/month changes
+        }
+
+        // ====== LOAD FILTERED RECORDS (on "Show Data" click) ======
+        async function loadFilteredRecords() {
+            showLoading();
+
+            try {
+                // Fetch fresh data from Firebase
+                const response = await fetch(`${firebaseConfig.databaseURL}/challans.json`);
+                const data = await response.json();
+                allRecords = [];
+                if (data) {
+                    Object.keys(data).forEach(key => {
+                        allRecords.push({ id: key, ...data[key] });
+                    });
+                }
+
+                // Apply filters
+                const filterYear = document.getElementById('filterYear').value;
+                const filterMonth = document.getElementById('filterMonth').value;
+                const filterParty = document.getElementById('filterParty').value;
+                const searchTerm = (document.getElementById('searchInput').value || '').toLowerCase();
+                const fromDate = document.getElementById('fromDate').value;
+                const toDate = document.getElementById('toDate').value;
+
+                filteredRecords = allRecords.filter(record => {
+                    // Year filter
+                    if (filterYear) {
+                        const recordYear = new Date(record.date).getFullYear().toString();
+                        if (recordYear !== filterYear) return false;
+                    }
+
+                    // Month filter
+                    if (filterMonth) {
+                        const recordMonth = (new Date(record.date).getMonth() + 1).toString().padStart(2, '0');
+                        if (recordMonth !== filterMonth) return false;
+                    }
+
+                    // Party filter
+                    if (filterParty) {
+                        if (record.partyName !== filterParty) return false;
+                    }
+
+                    // Search filter
+                    if (searchTerm) {
+                        const challanNo = (record.challanNumber || '').toLowerCase();
+                        const billNo = (record.billNumber || '').toLowerCase();
+                        const partyName = (record.partyName || '').toLowerCase();
+                        if (!challanNo.includes(searchTerm) && !billNo.includes(searchTerm) && !partyName.includes(searchTerm)) return false;
+                    }
+
+                    // Date range filter
+                    if (fromDate || toDate) {
+                        const recordDate = new Date(record.date).setHours(0, 0, 0, 0);
+                        if (fromDate && recordDate < new Date(fromDate).setHours(0, 0, 0, 0)) return false;
+                        if (toDate && recordDate > new Date(toDate).setHours(0, 0, 0, 0)) return false;
+                    }
+
+                    return true;
+                });
+
+                // Sort by date descending
+                filteredRecords.sort((a, b) => new Date(b.date) - new Date(a.date));
+
+                totalFilteredRecords = filteredRecords.length;
+                currentPage = 1;
+
+                // Update dropdowns
+                populateFilterDropdowns();
+                populatePartyList();
+                updateDashboard();
+
+                // Display
+                renderRecordsTable();
+                renderPagination();
+
+            } catch (error) {
+                console.error('Error loading filtered records:', error);
+                document.getElementById('recordsTableContainer').innerHTML = `
+                    <div class="no-data-state">
+                        <i class="fas fa-exclamation-triangle" style="color:var(--danger);"></i>
+                        <h3>Error loading records</h3>
+                        <p>Please try again later.</p>
+                    </div>`;
+            }
+
+            hideLoading();
+        }
+
+        // ====== RENDER RECORDS TABLE ======
+        function renderRecordsTable() {
+            const container = document.getElementById('recordsTableContainer');
+
+            if (filteredRecords.length === 0) {
+                container.innerHTML = `
+                    <div class="no-data-state">
+                        <i class="fas fa-search"></i>
+                        <h3>No records found</h3>
+                        <p>Try adjusting your filters or search criteria.</p>
+                    </div>`;
+                document.getElementById('paginationContainer').style.display = 'none';
+                return;
+            }
+
+            // Paginate
+            const startIndex = (currentPage - 1) * RECORDS_PER_PAGE;
+            const endIndex = Math.min(startIndex + RECORDS_PER_PAGE, totalFilteredRecords);
+            const pageRecords = filteredRecords.slice(startIndex, endIndex);
+
+            let tableHTML = `
+                <div class="records-table-wrapper">
+                    <table class="records-table">
+                        <thead>
+                            <tr>
+                                <th style="width:40px;">#</th>
+                                <th>Challan No</th>
+                                <th>Bill No</th>
+                                <th>Party Name</th>
+                                <th>Date</th>
+                                <th>Amount</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>`;
+
+            pageRecords.forEach((record, idx) => {
+                const globalIdx = startIndex + idx + 1;
+                const currencySymbol = record.currency === 'USD' ? '$' : '\u09F3';
+                const amount = parseFloat(record.totalAmount || 0).toLocaleString('en-US', { minimumFractionDigits: 2 });
+                tableHTML += `
+                    <tr>
+                        <td style="text-align:center; color:var(--gray-400); font-weight:600;">${globalIdx}</td>
+                        <td><strong style="color:var(--primary);">${record.challanNumber || '-'}</strong></td>
+                        <td>${record.billNumber || '-'}</td>
+                        <td>${record.partyName || '-'}</td>
+                        <td>${new Date(record.date).toLocaleDateString()}</td>
+                        <td><strong>${currencySymbol}${amount}</strong></td>
+                        <td>
+                            <button onclick="editRecord('${record.id}')" class="btn btn-warning btn-sm" style="margin-right:4px;">
+                                <i class="fas fa-edit"></i> Edit
+                            </button>
+                            <button onclick="printDocument('${record.id}', 'challan')" class="btn btn-primary btn-sm" style="margin-right:4px;">
+                                <i class="fas fa-print"></i> Challan
+                            </button>
+                            <button onclick="printDocument('${record.id}', 'bill')" class="btn btn-success btn-sm">
+                                <i class="fas fa-print"></i> Bill
+                            </button>
+                        </td>
+                    </tr>`;
+            });
+
+            tableHTML += `</tbody></table></div>`;
+            container.innerHTML = tableHTML;
+        }
+
+        // ====== PAGINATION ======
+        function renderPagination() {
+            const container = document.getElementById('paginationContainer');
+            const totalPages = Math.ceil(totalFilteredRecords / RECORDS_PER_PAGE);
+
+            if (totalPages <= 1) {
+                container.style.display = 'none';
+                return;
+            }
+
+            container.style.display = 'flex';
+
+            const startIndex = (currentPage - 1) * RECORDS_PER_PAGE + 1;
+            const endIndex = Math.min(currentPage * RECORDS_PER_PAGE, totalFilteredRecords);
+
+            document.getElementById('paginationInfo').textContent =
+                `Showing ${startIndex}-${endIndex} of ${totalFilteredRecords} records`;
+
+            let controlsHTML = '';
+
+            // Previous button
+            controlsHTML += `<button class="page-btn" onclick="goToPage(${currentPage - 1})" ${currentPage === 1 ? 'disabled' : ''}>
+                <i class="fas fa-chevron-left"></i>
+            </button>`;
+
+            // Page numbers
+            const maxVisiblePages = 5;
+            let startPage = Math.max(1, currentPage - Math.floor(maxVisiblePages / 2));
+            let endPage = Math.min(totalPages, startPage + maxVisiblePages - 1);
+            if (endPage - startPage + 1 < maxVisiblePages) {
+                startPage = Math.max(1, endPage - maxVisiblePages + 1);
+            }
+
+            if (startPage > 1) {
+                controlsHTML += `<button class="page-btn" onclick="goToPage(1)">1</button>`;
+                if (startPage > 2) controlsHTML += `<span style="padding:0 4px;color:var(--gray-400);">...</span>`;
+            }
+
+            for (let i = startPage; i <= endPage; i++) {
+                controlsHTML += `<button class="page-btn ${i === currentPage ? 'active' : ''}" onclick="goToPage(${i})">${i}</button>`;
+            }
+
+            if (endPage < totalPages) {
+                if (endPage < totalPages - 1) controlsHTML += `<span style="padding:0 4px;color:var(--gray-400);">...</span>`;
+                controlsHTML += `<button class="page-btn" onclick="goToPage(${totalPages})">${totalPages}</button>`;
+            }
+
+            // Next button
+            controlsHTML += `<button class="page-btn" onclick="goToPage(${currentPage + 1})" ${currentPage === totalPages ? 'disabled' : ''}>
+                <i class="fas fa-chevron-right"></i>
+            </button>`;
+
+            document.getElementById('paginationControls').innerHTML = controlsHTML;
+        }
+
+        function goToPage(page) {
+            const totalPages = Math.ceil(totalFilteredRecords / RECORDS_PER_PAGE);
+            if (page < 1 || page > totalPages) return;
+            currentPage = page;
+            renderRecordsTable();
+            renderPagination();
+            // Scroll to top of table
+            document.getElementById('recordsTableContainer').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // ====== CLEAR FILTERS ======
+        function clearAllFilters() {
+            document.getElementById('filterYear').value = '';
+            document.getElementById('filterMonth').value = '';
+            document.getElementById('filterParty').value = '';
+            document.getElementById('searchInput').value = '';
+            document.getElementById('fromDate').value = '';
+            document.getElementById('toDate').value = '';
+
+            // Reset table to initial state
+            filteredRecords = [];
+            totalFilteredRecords = 0;
+            currentPage = 1;
+            document.getElementById('recordsTableContainer').innerHTML = `
+                <div class="no-data-state">
+                    <i class="fas fa-filter"></i>
+                    <h3>Select filters and click "Show Data"</h3>
+                    <p>Choose Year, Month, Party, or Date range to view records</p>
+                </div>`;
+            document.getElementById('paginationContainer').style.display = 'none';
+        }
+
+        function setTodayFilter() {
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('fromDate').value = today;
+            document.getElementById('toDate').value = today;
+            document.getElementById('filterYear').value = '';
+            document.getElementById('filterMonth').value = '';
+            loadFilteredRecords();
+        }
+
+        function setThisWeekFilter() {
+            const now = new Date();
+            const dayOfWeek = now.getDay();
+            const firstDay = new Date(now);
+            firstDay.setDate(now.getDate() - dayOfWeek);
+            const lastDay = new Date(firstDay);
+            lastDay.setDate(firstDay.getDate() + 6);
+
+            document.getElementById('fromDate').value = firstDay.toISOString().split('T')[0];
+            document.getElementById('toDate').value = lastDay.toISOString().split('T')[0];
+            document.getElementById('filterYear').value = '';
+            document.getElementById('filterMonth').value = '';
+            loadFilteredRecords();
+        }
+
+        function setThisMonthFilter() {
+            const now = new Date();
+            const firstDay = new Date(now.getFullYear(), now.getMonth(), 1);
+            const lastDay = new Date(now.getFullYear(), now.getMonth() + 1, 0);
+
+            document.getElementById('fromDate').value = firstDay.toISOString().split('T')[0];
+            document.getElementById('toDate').value = lastDay.toISOString().split('T')[0];
+            document.getElementById('filterYear').value = '';
+            document.getElementById('filterMonth').value = '';
+            loadFilteredRecords();
+        }
+
+        // ====== LOADING ======
+        function showLoading() {
+            document.getElementById('loadingOverlay').classList.add('active');
+        }
+
+        function hideLoading() {
+            document.getElementById('loadingOverlay').classList.remove('active');
+        }
+
+        // ====== DASHBOARD ======
+        let dashboardData = [];
+
+        function initializeDashboard() {
+            populatePartyList();
+            updateDashboard();
+        }
+
+        function populatePartyList() {
+            const partyList = document.getElementById('dashPartyList');
+            const uniqueParties = [...new Set(allRecords.map(r => r.partyName).filter(n => n))];
+            partyList.innerHTML = uniqueParties.map(p => `<option value="${p}">`).join('');
+        }
+
+        // ====== ADDRESS AUTO-SUGGEST ======
+        let addressSuggestionIndex = -1;
+        let addressSuggestions = [];
+
+        function getUniqueAddresses() {
+            return [...new Set(allRecords.map(r => r.address).filter(a => a && a.trim()))].sort();
+        }
+
+        function positionAddressDropdown() {
+            const addressInput = document.getElementById('address');
+            const container = document.getElementById('addressSuggestions');
+            const rect = addressInput.getBoundingClientRect();
+            const viewportHeight = window.innerHeight;
+            const dropdownHeight = 200;
+
+            // If not enough space below, show above
+            if (rect.bottom + dropdownHeight > viewportHeight && rect.top > dropdownHeight) {
+                container.style.top = 'auto';
+                container.style.bottom = (viewportHeight - rect.top + 4) + 'px';
+            } else {
+                container.style.top = (rect.bottom + 4) + 'px';
+                container.style.bottom = 'auto';
+            }
+            container.style.left = rect.left + 'px';
+            container.style.width = rect.width + 'px';
+        }
+
+        function showAddressSuggestions(filterText) {
+            const container = document.getElementById('addressSuggestions');
+            const allAddresses = getUniqueAddresses();
+            addressSuggestionIndex = -1;
+
+            if (!filterText || filterText.trim().length === 0) {
+                // Show all addresses when focused with empty text
+                addressSuggestions = allAddresses.slice(0, 20);
+            } else {
+                const lowerFilter = filterText.toLowerCase();
+                addressSuggestions = allAddresses.filter(a => a.toLowerCase().includes(lowerFilter)).slice(0, 15);
+            }
+
+            if (addressSuggestions.length === 0) {
+                container.classList.remove('active');
+                container.innerHTML = '';
+                return;
+            }
+
+            let html = `<div class="address-suggestion-count">${addressSuggestions.length} address${addressSuggestions.length > 1 ? 'es' : ''} found</div>`;
+
+            addressSuggestions.forEach((addr, idx) => {
+                let displayAddr = addr;
+                if (filterText && filterText.trim().length > 0) {
+                    const regex = new RegExp(`(${filterText.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
+                    displayAddr = addr.replace(regex, '<span class="match-highlight">$1</span>');
+                }
+                html += `<div class="address-suggestion-item" data-index="${idx}" onclick="selectAddressSuggestion(${idx})">${displayAddr}</div>`;
+            });
+
+            container.innerHTML = html;
+            positionAddressDropdown();
+            container.classList.add('active');
+        }
+
+        function selectAddressSuggestion(index) {
+            const addressInput = document.getElementById('address');
+            if (addressSuggestions[index]) {
+                addressInput.value = addressSuggestions[index];
+            }
+            closeAddressSuggestions();
+        }
+
+        function closeAddressSuggestions() {
+            const container = document.getElementById('addressSuggestions');
+            container.classList.remove('active');
+            addressSuggestionIndex = -1;
+        }
+
+        function navigateAddressSuggestions(direction) {
+            const items = document.querySelectorAll('.address-suggestion-item');
+            if (items.length === 0) return;
+
+            // Remove active from current
+            if (addressSuggestionIndex >= 0 && items[addressSuggestionIndex]) {
+                items[addressSuggestionIndex].classList.remove('active');
+            }
+
+            // Move index
+            if (direction === 'down') {
+                addressSuggestionIndex = (addressSuggestionIndex + 1) % items.length;
+            } else if (direction === 'up') {
+                addressSuggestionIndex = addressSuggestionIndex <= 0 ? items.length - 1 : addressSuggestionIndex - 1;
+            }
+
+            // Highlight new active
+            if (items[addressSuggestionIndex]) {
+                items[addressSuggestionIndex].classList.add('active');
+                items[addressSuggestionIndex].scrollIntoView({ block: 'nearest' });
+            }
+        }
+
+        // Initialize address auto-suggest events
+        document.addEventListener('DOMContentLoaded', function() {
+            const addressInput = document.getElementById('address');
+            const suggestionContainer = document.getElementById('addressSuggestions');
+
+            addressInput.addEventListener('input', function() {
+                showAddressSuggestions(this.value);
+            });
+
+            addressInput.addEventListener('focus', function() {
+                showAddressSuggestions(this.value);
+            });
+
+            addressInput.addEventListener('keydown', function(e) {
+                if (!suggestionContainer.classList.contains('active')) return;
+
+                if (e.key === 'ArrowDown') {
+                    e.preventDefault();
+                    navigateAddressSuggestions('down');
+                } else if (e.key === 'ArrowUp') {
+                    e.preventDefault();
+                    navigateAddressSuggestions('up');
+                } else if (e.key === 'Enter' && addressSuggestionIndex >= 0) {
+                    e.preventDefault();
+                    selectAddressSuggestion(addressSuggestionIndex);
+                } else if (e.key === 'Escape') {
+                    closeAddressSuggestions();
+                }
+            });
+
+            // Close suggestions when clicking outside
+            document.addEventListener('click', function(e) {
+                if (!e.target.closest('.address-wrapper') && !e.target.closest('.address-suggestions')) {
+                    closeAddressSuggestions();
+                }
+            });
+
+            // Reposition dropdown on scroll and resize
+            window.addEventListener('scroll', function() {
+                if (suggestionContainer.classList.contains('active')) {
+                    positionAddressDropdown();
+                }
+            }, true);
+            window.addEventListener('resize', function() {
+                if (suggestionContainer.classList.contains('active')) {
+                    positionAddressDropdown();
+                }
+            });
+        });
+
+        function updateDashboard() {
+            const fromDate = document.getElementById('dashFromDate').value;
+            const toDate = document.getElementById('dashToDate').value;
+            const partyFilter = document.getElementById('dashPartyFilter').value.toLowerCase();
+
+            dashboardData = allRecords.filter(record => {
+                let matchesDate = true;
+                let matchesParty = true;
+
+                if (fromDate || toDate) {
+                    const recordDate = new Date(record.date).setHours(0, 0, 0, 0);
+                    if (fromDate) matchesDate = matchesDate && recordDate >= new Date(fromDate).setHours(0, 0, 0, 0);
+                    if (toDate) matchesDate = matchesDate && recordDate <= new Date(toDate).setHours(0, 0, 0, 0);
+                }
+
+                if (partyFilter) {
+                    matchesParty = (record.partyName || '').toLowerCase().includes(partyFilter);
+                }
+
+                return matchesDate && matchesParty;
+            });
+
+            updateDashboardStats();
+            updateTopParties();
+            updateRecentActivity();
+            updateMonthlyTrend();
+        }
+
+        function updateDashboardStats() {
+            const totalChallans = dashboardData.length;
+            let totalUSD = 0, totalBDT = 0;
+            const uniquePartiesSet = new Set();
+
+            dashboardData.forEach(record => {
+                const amount = parseFloat(record.totalAmount) || 0;
+                if (record.currency === 'USD') totalUSD += amount;
+                else if (record.currency === 'BDT') totalBDT += amount;
+                if (record.partyName) uniquePartiesSet.add(record.partyName);
+            });
+
+            document.getElementById('totalChallans').textContent = totalChallans.toLocaleString();
+            document.getElementById('totalAmountUSD').textContent = '$' + totalUSD.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            document.getElementById('totalAmountBDT').textContent = '\u09F3' + totalBDT.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            document.getElementById('uniqueParties').textContent = uniquePartiesSet.size;
+        }
+
+        function updateTopParties() {
+            const partyTotals = {};
+            dashboardData.forEach(record => {
+                const party = record.partyName || 'Unknown';
+                const amount = parseFloat(record.totalAmount) || 0;
+                const currency = record.currency;
+                if (!partyTotals[party]) partyTotals[party] = { USD: 0, BDT: 0, totalChallans: 0 };
+                partyTotals[party][currency] += amount;
+                partyTotals[party].totalChallans += 1;
+            });
+
+            const sortedParties = Object.entries(partyTotals)
+                .map(([party, data]) => ({ party, ...data, totalValue: data.USD + (data.BDT / 110) }))
+                .sort((a, b) => b.totalValue - a.totalValue)
+                .slice(0, 5);
+
+            const container = document.getElementById('topPartiesContainer');
+            if (sortedParties.length === 0) {
+                container.innerHTML = '<div class="no-data-state"><i class="fas fa-chart-pie"></i><h3>No data available</h3></div>';
+                return;
+            }
+
+            const rankColors = ['#f59e0b', '#94a3b8', '#d97706', '#64748b', '#64748b'];
+            const borderColors = ['var(--warning)', 'var(--gray-400)', 'var(--warning)', 'var(--gray-400)', 'var(--gray-400)'];
+            const bgColors = ['var(--warning-light)', 'var(--gray-100)', 'var(--warning-light)', 'var(--gray-100)', 'var(--gray-100)'];
+
+            container.innerHTML = sortedParties.map((item, index) => `
+                <div class="party-item" style="border-left-color:${borderColors[index]}; background:${bgColors[index]};">
+                    <div class="party-rank" style="background:${rankColors[index]};">${index + 1}</div>
+                    <div style="flex:1;">
+                        <strong style="color:var(--gray-800);">${item.party}</strong>
+                        <div style="font-size:12px; color:var(--gray-500); margin-top:2px;">
+                            USD: $${item.USD.toLocaleString('en-US', {minimumFractionDigits:2})} | BDT: \u09F3${item.BDT.toLocaleString('en-US', {minimumFractionDigits:2})} | Challans: ${item.totalChallans}
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function updateRecentActivity() {
+            const recentRecords = dashboardData
+                .sort((a, b) => new Date(b.createdAt || b.date) - new Date(a.createdAt || a.date))
+                .slice(0, 5);
+
+            const container = document.getElementById('recentActivityContainer');
+            if (recentRecords.length === 0) {
+                container.innerHTML = '<div class="no-data-state"><i class="fas fa-history"></i><h3>No recent activity</h3></div>';
+                return;
+            }
+
+            container.innerHTML = recentRecords.map(record => `
+                <div style="display:flex; align-items:center; gap:12px; padding:10px; border-radius:8px; margin-bottom:6px; background:var(--primary-light); border-left:3px solid var(--primary);">
+                    <div style="width:36px; height:36px; background:var(--primary); color:white; border-radius:8px; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                        <i class="fas fa-file-alt" style="font-size:14px;"></i>
+                    </div>
+                    <div style="flex:1;">
+                        <strong style="color:var(--gray-800); font-size:14px;">${record.challanNumber}</strong> - ${record.partyName}
+                        <div style="font-size:12px; color:var(--gray-500);">${new Date(record.date).toLocaleDateString()} | ${record.currency === 'USD' ? '$' : '\u09F3'}${parseFloat(record.totalAmount).toLocaleString('en-US', {minimumFractionDigits: 2})}</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function updateMonthlyTrend() {
+            const monthlyData = {};
+            dashboardData.forEach(record => {
+                const date = new Date(record.date);
+                const monthKey = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`;
+                if (!monthlyData[monthKey]) monthlyData[monthKey] = { challans: 0, USD: 0, BDT: 0 };
+                monthlyData[monthKey].challans += 1;
+                const amount = parseFloat(record.totalAmount) || 0;
+                monthlyData[monthKey][record.currency] += amount;
+            });
+
+            const sortedMonths = Object.entries(monthlyData).sort(([a], [b]) => b.localeCompare(a)).slice(0, 6);
+            const tbody = document.getElementById('monthlyTrendBody');
+
+            if (sortedMonths.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="4" style="text-align:center; color:var(--gray-400); padding:24px;">No data available</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = sortedMonths.map(([month, data]) => {
+                const monthName = new Date(month + '-01').toLocaleDateString('en-US', { year: 'numeric', month: 'long' });
+                return `<tr>
+                    <td style="font-weight:600;">${monthName}</td>
+                    <td style="text-align:center;"><strong>${data.challans}</strong></td>
+                    <td style="text-align:right;">$${data.USD.toLocaleString('en-US', {minimumFractionDigits:2})}</td>
+                    <td style="text-align:right;">\u09F3${data.BDT.toLocaleString('en-US', {minimumFractionDigits:2})}</td>
+                </tr>`;
+            }).join('');
+        }
+
+        // Dashboard filter functions
+        function clearDashboardFilter() {
+            document.getElementById('dashFromDate').value = '';
+            document.getElementById('dashToDate').value = '';
+            document.getElementById('dashPartyFilter').value = '';
+            updateDashboard();
+        }
+
+        function setDashboardToday() {
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('dashFromDate').value = today;
+            document.getElementById('dashToDate').value = today;
+            updateDashboard();
+        }
+
+        function setDashboardThisWeek() {
+            const now = new Date();
+            const dayOfWeek = now.getDay();
+            const firstDay = new Date(now);
+            firstDay.setDate(now.getDate() - dayOfWeek);
+            const lastDay = new Date(firstDay);
+            lastDay.setDate(firstDay.getDate() + 6);
+
+            document.getElementById('dashFromDate').value = firstDay.toISOString().split('T')[0];
+            document.getElementById('dashToDate').value = lastDay.toISOString().split('T')[0];
+            updateDashboard();
+        }
+
+        function setDashboardThisMonth() {
+            const now = new Date();
+            const firstDay = new Date(now.getFullYear(), now.getMonth(), 1);
+            const lastDay = new Date(now.getFullYear(), now.getMonth() + 1, 0);
+            document.getElementById('dashFromDate').value = firstDay.toISOString().split('T')[0];
+            document.getElementById('dashToDate').value = lastDay.toISOString().split('T')[0];
+            updateDashboard();
+        }
+
+        // ====== NUMBER TO WORDS ======
+        function numberToWords(num) {
+            const ones = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine'];
+            const teens = ['Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen', 'Seventeen', 'Eighteen', 'Nineteen'];
+            const tens = ['', '', 'Twenty', 'Thirty', 'Forty', 'Fifty', 'Sixty', 'Seventy', 'Eighty', 'Ninety'];
+            const thousands = ['', 'Thousand', 'Million', 'Billion'];
+
+            if (num === 0) return 'Zero';
+            const numStr = num.toString();
+            let integerPart, decimalPart;
+            if (numStr.includes('.')) {
+                const parts = numStr.split('.');
+                integerPart = parseInt(parts[0]);
+                decimalPart = parts[1];
+            } else {
+                integerPart = parseInt(numStr);
+                decimalPart = null;
+            }
+
+            function convertInteger(n) {
+                if (n === 0) return '';
+                let result = '';
+                let thousandIndex = 0;
+                while (n > 0) {
+                    const chunk = n % 1000;
+                    if (chunk !== 0) {
+                        let chunkWords = '';
+                        if (chunk >= 100) {
+                            chunkWords += ones[Math.floor(chunk / 100)] + ' Hundred ';
+                        }
+                        const remainder = chunk % 100;
+                        if (remainder >= 20) {
+                            chunkWords += tens[Math.floor(remainder / 10)];
+                            if (remainder % 10 > 0) chunkWords += ' ' + ones[remainder % 10];
+                        } else if (remainder >= 10) {
+                            chunkWords += teens[remainder - 10];
+                        } else if (remainder > 0) {
+                            chunkWords += ones[remainder];
+                        }
+                        result = chunkWords + ' ' + thousands[thousandIndex] + ' ' + result;
+                    }
+                    n = Math.floor(n / 1000);
+                    thousandIndex++;
+                }
+                return result.trim();
+            }
+
+            function convertDecimal(decStr) {
+                if (!decStr || decStr === '0') return '';
+                let result = ' and ';
+                for (let i = 0; i < decStr.length; i++) {
+                    const digit = parseInt(decStr[i]);
+                    result += ' ' + ones[digit];
+                }
+                return result;
+            }
+
+            const integerWords = convertInteger(integerPart);
+            const decimalWords = convertDecimal(decimalPart);
+            return (integerWords + decimalWords).trim();
+        }
+
+        // ====== PRINT DOCUMENT ======
+        function printDocument(recordId, type) {
+            const record = allRecords.find(r => r.id === recordId);
+            if (!record) return;
+
+            if (type === 'challan') {
+                printChallanCopies(record);
+            } else {
+                printBillCopies(record);
+            }
+        }
+
+        function createChallanCopy(record, copyTitle) {
+            const currencySymbol = record.currency === 'USD' ? '$' : '\u09F3';
+            const totalAmount = parseFloat(record.totalAmount || 0);
+            const amountInWords = numberToWords(totalAmount) + ' ' + (record.currency === 'USD' ? 'Dollars' : 'Taka');
+
+            let itemsHTML = '';
+            if (record.items && record.items.length > 0) {
+                record.items.forEach((item, index) => {
+                    const rowKg = parseFloat(item.rowKg) || 0;
+                    const kg = parseFloat(item.kg) || 0;
+                    let processLoss = '-';
+                    if (rowKg > 0) {
+                        processLoss = (((rowKg - kg) / rowKg) * 100).toFixed(2) + '%';
+                    }
+                    itemsHTML += `
+                        <tr>
+                            <td>${index + 1}</td>
+                            <td>${item.orderNo || '-'}</td>
+                            <td>${item.colour || '-'}</td>
+                            <td>${item.measurement || '-'}</td>
+                            <td>${item.uom || '-'}</td>
+                            <td>${item.rowKg ? parseFloat(item.rowKg).toFixed(2) : '-'}</td>
+                            <td>${item.kg ? parseFloat(item.kg).toFixed(2) : '-'}</td>
+                            <td>${item.yds ? parseFloat(item.yds).toFixed(2) : '-'}</td>
+                            <td>${item.bag || '-'}</td>
+                            <td class="rate-amount-col">${item.rate ? parseFloat(item.rate).toFixed(2) : '-'}</td>
+                            <td class="rate-amount-col">${item.amount ? parseFloat(item.amount).toFixed(2) : '-'}</td>
+                            <td class="rate-amount-col">${item.currency || record.currency}</td>
+                            <td>${processLoss}</td>
+                            <td>${item.remarks || '-'}</td>
+                        </tr>`;
+                });
+            }
+
+            let totalRowKg = 0, totalKg = 0, totalYds = 0, totalBag = 0;
+            if (record.items) {
+                record.items.forEach(item => {
+                    totalRowKg += parseFloat(item.rowKg) || 0;
+                    totalKg += parseFloat(item.kg) || 0;
+                    totalYds += parseFloat(item.yds) || 0;
+                    totalBag += parseInt(item.bag) || 0;
+                });
+            }
+            let avgProcessLoss = '0.00%';
+            if (totalRowKg > 0) {
+                avgProcessLoss = (((totalRowKg - totalKg) / totalRowKg) * 100).toFixed(2) + '%';
+            }
+
+            return `
+                <div style="text-align:center; font-size:12px; font-weight:bold; margin-bottom:5px; color:#666;">${copyTitle}</div>
+                <div class="company-header">
+                    <div style="display:flex; align-items:center; justify-content:center; gap:15px;">
+                        <img src="https://logic.gmsbd.com/platform/file_upload/company_details_1_5639_0.jpg" alt="Logo" class="company-logo" style="margin:0;">
+                        <div style="text-align:left;">
+                            <h2 style="margin:0; font-size:18px;">GMS COMPOSITE KNITTING IND LTD</h2>
+                            <p style="margin:5px 0 0 0; font-size:12px;">Sardagonj, Kashimpur, Gazipur</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="document-title">CHALLAN</div>
+                <div class="info-section">
+                    <div>
+                        <p style="margin:2px 0;"><strong>Challan No:</strong> ${record.challanNumber || '-'}</p>
+                        <p style="margin:2px 0;"><strong>Bill No:</strong> ${record.billNumber || '-'}</p>
+                        <p style="margin:2px 0;"><strong>Date:</strong> ${new Date(record.date).toLocaleDateString()}</p>
+                        <p style="margin:2px 0;"><strong>Department:</strong> ${record.department || '-'}</p>
+                    </div>
+                    <div>
+                        <p style="margin:2px 0;"><strong>Party:</strong> ${record.partyName || '-'}</p>
+                        <p style="margin:2px 0;"><strong>Location:</strong> ${record.location || '-'}</p>
+                        <p style="margin:2px 0;"><strong>Address:</strong> ${record.address || '-'}</p>
+                        <p style="margin:2px 0;"><strong>Currency:</strong> ${record.currency || '-'}</p>
+                    </div>
+                    <div>
+                        <p style="margin:2px 0;"><strong>Gate Pass No:</strong> ${record.gatePassNo || '-'}</p>
+                        <p style="margin:2px 0;"><strong>Transport No:</strong> ${record.transportNo || '-'}</p>
+                        <p style="margin:2px 0;"><strong>Driver:</strong> ${record.driverName || '-'}</p>
+                    </div>
+                </div>
+                <table class="print-table">
+                    <thead><tr>
+                        <th>SL</th><th>Order No</th><th>Colour</th><th>Measurement</th>
+                        <th>UoM</th><th>Row KG</th><th>Kg</th><th>Yds</th><th>Bag</th>
+                        <th class="rate-amount-col">Rate</th><th class="rate-amount-col">Amount</th>
+                        <th class="rate-amount-col">Currency</th><th>Process Loss</th><th>Remarks</th>
+                    </tr></thead>
+                    <tbody>${itemsHTML}</tbody>
+                    <tfoot>
+                        <tr style="font-weight:bold;">
+                            <td colspan="5" style="text-align:center;">GRAND TOTAL</td>
+                            <td>${totalRowKg.toFixed(2)}</td>
+                            <td>${totalKg.toFixed(2)}</td>
+                            <td>${totalYds.toFixed(2)}</td>
+                            <td>${totalBag}</td>
+                            <td class="rate-amount-col"></td>
+                            <td class="rate-amount-col">${currencySymbol}${totalAmount.toFixed(2)}</td>
+                            <td class="rate-amount-col"></td>
+                            <td>${avgProcessLoss}</td>
+                            <td></td>
+                        </tr>
+                    </tfoot>
+                </table>
+                <div style="text-align:right; margin:8px 0; font-size:11px;">
+                    <p style="margin:0;"><strong>Total Amount: ${currencySymbol}${totalAmount.toFixed(2)}</strong></p>
+                </div>
+                <div style="margin:8px 0; font-size:11px;">
+                    <p style="margin:0;"><strong>Amount In Words:</strong> ${amountInWords}</p>
+                </div>
+                <div style="font-size:10px; margin:5px 0;">
+                    <p style="margin:2px 0;"><strong>Item Description:</strong> ${record.itemDescription || '-'}</p>
+                    <p style="margin:2px 0;"><strong>Challan Details:</strong> ${record.challanDetails || '-'}</p>
+                </div>
+                <div class="signature-section">
+                    <div class="signature-box"><div class="signature-line">Prepared by</div></div>
+                    <div class="signature-box"><div class="signature-line">Receiver's Signature</div></div>
+                    <div class="signature-box"><div class="signature-line">Checked by</div></div>
+                    <div class="signature-box"><div class="signature-line">AGM MCD</div></div>
+                    <div class="signature-box"><div class="signature-line">Approved by</div></div>
+                </div>`;
+        }
+
+        function createBillCopy(record, copyTitle) {
+            const currencySymbol = record.currency === 'USD' ? '$' : '\u09F3';
+            const totalAmount = parseFloat(record.totalAmount || 0);
+            const amountInWords = numberToWords(totalAmount) + ' ' + (record.currency === 'USD' ? 'Dollars' : 'Taka');
+
+            let itemsHTML = '';
+            if (record.items && record.items.length > 0) {
+                record.items.forEach((item, index) => {
+                    const rowKg = parseFloat(item.rowKg) || 0;
+                    const kg = parseFloat(item.kg) || 0;
+                    let processLoss = '-';
+                    if (rowKg > 0) {
+                        processLoss = (((rowKg - kg) / rowKg) * 100).toFixed(2) + '%';
+                    }
+                    itemsHTML += `
+                        <tr>
+                            <td>${index + 1}</td>
+                            <td>${item.orderNo || '-'}</td>
+                            <td>${item.colour || '-'}</td>
+                            <td>${item.measurement || '-'}</td>
+                            <td>${item.uom || '-'}</td>
+                            <td>${item.rowKg ? parseFloat(item.rowKg).toFixed(2) : '-'}</td>
+                            <td>${item.kg ? parseFloat(item.kg).toFixed(2) : '-'}</td>
+                            <td>${item.yds ? parseFloat(item.yds).toFixed(2) : '-'}</td>
+                            <td>${item.bag || '-'}</td>
+                            <td>${item.rate ? parseFloat(item.rate).toFixed(2) : '-'}</td>
+                            <td>${item.amount ? parseFloat(item.amount).toFixed(2) : '-'}</td>
+                            <td>${item.currency || record.currency}</td>
+                            <td>${processLoss}</td>
+                            <td>${item.remarks || '-'}</td>
+                        </tr>`;
+                });
+            }
+
+            let totalRowKg = 0, totalKg = 0, totalYds = 0, totalBag = 0;
+            if (record.items) {
+                record.items.forEach(item => {
+                    totalRowKg += parseFloat(item.rowKg) || 0;
+                    totalKg += parseFloat(item.kg) || 0;
+                    totalYds += parseFloat(item.yds) || 0;
+                    totalBag += parseInt(item.bag) || 0;
+                });
+            }
+            let avgProcessLoss = '0.00%';
+            if (totalRowKg > 0) {
+                avgProcessLoss = (((totalRowKg - totalKg) / totalRowKg) * 100).toFixed(2) + '%';
+            }
+
+            return `
+                <div style="text-align:center; font-size:12px; font-weight:bold; margin-bottom:5px; color:#666;">${copyTitle}</div>
+                <div class="company-header">
+                    <div style="display:flex; align-items:center; justify-content:center; gap:15px;">
+                        <img src="https://logic.gmsbd.com/platform/file_upload/company_details_1_5639_0.jpg" alt="Logo" class="company-logo" style="margin:0;">
+                        <div style="text-align:left;">
+                            <h2 style="margin:0; font-size:18px;">GMS COMPOSITE KNITTING IND LTD</h2>
+                            <p style="margin:5px 0 0 0; font-size:12px;">Sardagonj, Kashimpur, Gazipur</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="document-title">BILL</div>
+                <div class="info-section">
+                    <div>
+                        <p style="margin:2px 0;"><strong>Challan No:</strong> ${record.challanNumber || '-'}</p>
+                        <p style="margin:2px 0;"><strong>Bill No:</strong> ${record.billNumber || '-'}</p>
+                        <p style="margin:2px 0;"><strong>Date:</strong> ${new Date(record.date).toLocaleDateString()}</p>
+                        <p style="margin:2px 0;"><strong>Department:</strong> ${record.department || '-'}</p>
+                    </div>
+                    <div>
+                        <p style="margin:2px 0;"><strong>Party:</strong> ${record.partyName || '-'}</p>
+                        <p style="margin:2px 0;"><strong>Location:</strong> ${record.location || '-'}</p>
+                        <p style="margin:2px 0;"><strong>Address:</strong> ${record.address || '-'}</p>
+                        <p style="margin:2px 0;"><strong>Currency:</strong> ${record.currency || '-'}</p>
+                    </div>
+                    <div>
+                        <p style="margin:2px 0;"><strong>Gate Pass No:</strong> ${record.gatePassNo || '-'}</p>
+                        <p style="margin:2px 0;"><strong>Transport No:</strong> ${record.transportNo || '-'}</p>
+                        <p style="margin:2px 0;"><strong>Driver:</strong> ${record.driverName || '-'}</p>
+                    </div>
+                </div>
+                <table class="print-table">
+                    <thead><tr>
+                        <th>SL</th><th>Order No</th><th>Colour</th><th>Measurement</th>
+                        <th>UoM</th><th>Row KG</th><th>Kg</th><th>Yds</th><th>Bag</th>
+                        <th>Rate</th><th>Amount</th><th>Currency</th><th>Process Loss</th><th>Remarks</th>
+                    </tr></thead>
+                    <tbody>${itemsHTML}</tbody>
+                    <tfoot>
+                        <tr style="font-weight:bold;">
+                            <td colspan="5" style="text-align:center;">GRAND TOTAL</td>
+                            <td>${totalRowKg.toFixed(2)}</td>
+                            <td>${totalKg.toFixed(2)}</td>
+                            <td>${totalYds.toFixed(2)}</td>
+                            <td>${totalBag}</td>
+                            <td></td>
+                            <td>${currencySymbol}${totalAmount.toFixed(2)}</td>
+                            <td></td>
+                            <td>${avgProcessLoss}</td>
+                            <td></td>
+                        </tr>
+                    </tfoot>
+                </table>
+                <div style="text-align:right; margin:8px 0; font-size:11px;">
+                    <p style="margin:0;"><strong>Total Amount: ${currencySymbol}${totalAmount.toFixed(2)}</strong></p>
+                </div>
+                <div style="margin:8px 0; font-size:11px;">
+                    <p style="margin:0;"><strong>Amount In Words:</strong> ${amountInWords}</p>
+                </div>
+                <div style="font-size:10px; margin:5px 0;">
+                    <p style="margin:2px 0;"><strong>Item Description:</strong> ${record.itemDescription || '-'}</p>
+                    <p style="margin:2px 0;"><strong>Challan Details:</strong> ${record.challanDetails || '-'}</p>
+                </div>
+                <div class="signature-section">
+                    <div class="signature-box"><div class="signature-line">Prepared by</div></div>
+                    <div class="signature-box"><div class="signature-line">Receiver's Signature</div></div>
+                    <div class="signature-box"><div class="signature-line">Checked by</div></div>
+                    <div class="signature-box"><div class="signature-line">AGM MCD</div></div>
+                    <div class="signature-box"><div class="signature-line">Approved by</div></div>
+                </div>`;
+        }
+
+        function printChallanCopies(record) {
+            const printContainer = document.getElementById('printTemplate');
+            const firstCopy = createChallanCopy(record, 'Challan - First Copy');
+            const secondCopy = createChallanCopy(record, 'Challan - Second Copy');
+            printContainer.innerHTML = `
+                <div class="bill-copy">${firstCopy}</div>
+                <div class="bill-copy">${secondCopy}</div>`;
+            printContainer.style.display = 'block';
+            setTimeout(() => { window.print(); printContainer.style.display = 'none'; }, 300);
+        }
+
+        function printBillCopies(record) {
+            const printContainer = document.getElementById('printTemplate');
+            const firstCopy = createBillCopy(record, 'Bill - First Copy');
+            const secondCopy = createBillCopy(record, 'Bill - Second Copy');
+            printContainer.innerHTML = `
+                <div class="bill-copy">${firstCopy}</div>
+                <div class="bill-copy">${secondCopy}</div>`;
+            printContainer.style.display = 'block';
+            setTimeout(() => { window.print(); printContainer.style.display = 'none'; }, 300);
+        }
+
+        // ====== EDIT RECORD ======
+        function editRecord(recordId) {
+            const record = allRecords.find(r => r.id === recordId);
+            if (!record) return;
+
+            editingRecordId = recordId;
+
+            // Switch to challan page
+            showPage('challan');
+
+            // Update page title
+            document.getElementById('challanPageTitle').textContent = 'Edit Challan & Bill';
+
+            // Fill form fields
+            document.getElementById('challanDate').value = record.date;
+            document.getElementById('department').value = record.department || '';
+            document.getElementById('partyName').value = record.partyName || '';
+            document.getElementById('location').value = record.location || '';
+            document.getElementById('address').value = record.address || '';
+            document.getElementById('gatePassNo').value = record.gatePassNo || '';
+            document.getElementById('transportNo').value = record.transportNo || '';
+            document.getElementById('driverName').value = record.driverName || '';
+            document.getElementById('itemDescription').value = record.itemDescription || '';
+            document.getElementById('challanDetails').value = record.challanDetails || '';
+
+            document.getElementById('currencySelect').value = record.currency || 'USD';
+            updateCurrency();
+
+            document.getElementById('currentChallanNo').textContent = record.challanNumber;
+            document.getElementById('currentBillNo').textContent = record.billNumber;
+
+            // Clear existing table rows
+            const tableBody = document.getElementById('itemsTableBody');
+            tableBody.innerHTML = '';
+
+            // Add rows with existing data
+            if (record.items && record.items.length > 0) {
+                record.items.forEach((item, index) => {
+                    const newRow = document.createElement('tr');
+                    // Calculate Process Loss for edit
+                    const editRowKg = parseFloat(item.rowKg) || 0;
+                    const editKg = parseFloat(item.kg) || 0;
+                    let editProcessLoss = '';
+                    if (editRowKg > 0) {
+                        editProcessLoss = (((editRowKg - editKg) / editRowKg) * 100).toFixed(2) + '%';
+                    }
+                    newRow.innerHTML = `
+                        <td style="text-align:center;">${index + 1}</td>
+                        <td><input type="text" class="table-input" placeholder="Order No" value="${item.orderNo || ''}"></td>
+                        <td><input type="text" class="table-input" placeholder="Colour" value="${item.colour || ''}"></td>
+                        <td><input type="text" class="table-input" placeholder="Measurement" value="${item.measurement || ''}"></td>
+                        <td>
+                            <select class="table-select uom-select" onchange="calculateAmount(this)" style="width:100%;">
+                                <option value="">UoM</option>
+                                <option value="kg" ${item.uom === 'kg' ? 'selected' : ''}>Kg</option>
+                                <option value="yds" ${item.uom === 'yds' ? 'selected' : ''}>Yds</option>
+                                <option value="sample" ${item.uom === 'sample' ? 'selected' : ''}>Sample</option>
+                                <option value="pcs" ${item.uom === 'pcs' ? 'selected' : ''}>Pcs</option>
+                                <option value="mtr" ${item.uom === 'mtr' ? 'selected' : ''}>Mtr</option>
+                            </select>
+                        </td>
+                        <td><input type="number" step="0.01" class="table-input rowkg-input" placeholder="0.00" value="${item.rowKg || ''}" oninput="calculateProcessLoss(this)"></td>
+                        <td><input type="number" step="0.01" class="table-input kg-input" placeholder="0.00" value="${item.kg || ''}" oninput="calculateAmount(this)"></td>
+                        <td><input type="number" step="0.01" class="table-input yds-input" placeholder="0.00" value="${item.yds || ''}" oninput="calculateAmount(this)"></td>
+                        <td><input type="number" class="table-input bag-input" placeholder="0" value="${item.bag || ''}" oninput="calculateTotal()"></td>
+                        <td><input type="number" step="0.01" class="table-input rate-input" placeholder="0.00" value="${item.rate || ''}" oninput="calculateAmount(this)"></td>
+                        <td><input type="number" step="0.01" class="table-input amount-input" placeholder="0.00" value="${item.amount || ''}" readonly></td>
+                        <td>
+                            <select class="table-select currency-select" onchange="updateRowCurrency(this)" style="width:100%;">
+                                <option value="USD" ${item.currency === 'USD' ? 'selected' : ''}>USD</option>
+                                <option value="BDT" ${item.currency === 'BDT' ? 'selected' : ''}>BDT</option>
+                            </select>
+                        </td>
+                        <td><input type="text" class="table-input processloss-input" placeholder="0.00%" value="${editProcessLoss}" readonly style="background:#f0fdf4;color:#059669;font-weight:700;"></td>
+                        <td><input type="text" class="table-input remarks-input" placeholder="Remarks" value="${item.remarks || ''}"></td>
+                        <td><button type="button" class="remove-row-btn" onclick="removeRow(this)"><i class="fas fa-trash"></i></button></td>`;
+                    tableBody.appendChild(newRow);
+                });
+                rowCounter = record.items.length;
+            }
+
+            // Update submit button text
+            const submitButton = document.querySelector('#challanForm button[type="submit"]');
+            submitButton.innerHTML = '<i class="fas fa-save"></i> Update Challan & Bill';
+
+            // Add cancel button
+            const formButtons = document.querySelector('#challanForm .form-section + div');
+            if (!document.getElementById('cancelEditBtn')) {
+                const cancelBtn = document.createElement('button');
+                cancelBtn.type = 'button';
+                cancelBtn.id = 'cancelEditBtn';
+                cancelBtn.className = 'btn btn-danger btn-lg';
+                cancelBtn.innerHTML = '<i class="fas fa-times"></i> Cancel Edit';
+                cancelBtn.onclick = cancelEdit;
+                // Add after the submit button
+                submitButton.parentNode.appendChild(cancelBtn);
+            }
+
+            calculateTotal();
+        }
+
+        function cancelEdit() {
+            editingRecordId = null;
+            document.getElementById('challanPageTitle').textContent = 'Create New Challan';
+            const submitButton = document.querySelector('#challanForm button[type="submit"]');
+            submitButton.innerHTML = '<i class="fas fa-save"></i> Create Challan & Bill';
+            const cancelBtn = document.getElementById('cancelEditBtn');
+            if (cancelBtn) cancelBtn.remove();
+            resetForm();
+            generateUniqueNumbers();
+        }
+
+        // ====== FORM SUBMISSION ======
+        async function handleChallanSubmit(event) {
+            event.preventDefault();
+            const submitButton = event.target.querySelector('button[type="submit"]');
+            submitButton.disabled = true;
+            submitButton.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Saving...';
+
+            try {
+                const formData = {
+                    challanNumber: editingRecordId ? document.getElementById('currentChallanNo').textContent : currentChallanNumber,
+                    billNumber: editingRecordId ? document.getElementById('currentBillNo').textContent : currentBillNumber,
+                    date: document.getElementById('challanDate').value,
+                    department: document.getElementById('department').value,
+                    currency: document.getElementById('currencySelect').value,
+                    partyName: document.getElementById('partyName').value,
+                    location: document.getElementById('location').value,
+                    address: document.getElementById('address').value,
+                    gatePassNo: document.getElementById('gatePassNo').value,
+                    transportNo: document.getElementById('transportNo').value,
+                    driverName: document.getElementById('driverName').value,
+                    itemDescription: document.getElementById('itemDescription').value,
+                    challanDetails: document.getElementById('challanDetails').value,
+                    totalAmount: document.getElementById('totalAmount').textContent,
+                    items: [],
+                    createdAt: editingRecordId ? allRecords.find(r => r.id === editingRecordId).createdAt : new Date().toISOString(),
+                    updatedAt: editingRecordId ? new Date().toISOString() : undefined
+                };
+
+                const rows = document.querySelectorAll('#itemsTableBody tr');
+                rows.forEach(row => {
+                    const item = {
+                        orderNo: row.cells[1].querySelector('input').value,
+                        colour: row.cells[2].querySelector('input').value,
+                        measurement: row.cells[3].querySelector('input').value,
+                        uom: row.cells[4].querySelector('select').value,
+                        rowKg: row.cells[5].querySelector('input').value,
+                        kg: row.cells[6].querySelector('input').value,
+                        yds: row.cells[7].querySelector('input').value,
+                        bag: row.cells[8].querySelector('input').value,
+                        rate: row.cells[9].querySelector('input').value,
+                        amount: row.cells[10].querySelector('input').value,
+                        currency: row.cells[11].querySelector('select').value,
+                        processLoss: row.cells[12].querySelector('input').value,
+                        remarks: row.cells[13].querySelector('input').value
+                    };
+                    formData.items.push(item);
+                });
+
+                let saved = false;
+
+                if (editingRecordId) {
+                    saved = await updateRecord(editingRecordId, formData);
+                    if (saved) {
+                        alert('Challan and Bill updated successfully!\n\nChallan No: ' + formData.challanNumber + '\nBill No: ' + formData.billNumber);
+                        cancelEdit();
+                        loadAllRecordsSilent();
+                    }
+                } else {
+                    saved = await saveToFirebase(formData);
+                    if (saved) {
+                        alert('Challan and Bill created successfully!\n\nChallan No: ' + currentChallanNumber + '\nBill No: ' + currentBillNumber);
+                        resetForm();
+                        generateUniqueNumbers();
+                        loadAllRecordsSilent();
+                    }
+                }
+
+                if (!saved) {
+                    alert('Error saving data. Please try again.');
+                }
+            } finally {
+                submitButton.disabled = false;
+                submitButton.innerHTML = editingRecordId ? '<i class="fas fa-save"></i> Update Challan & Bill' : '<i class="fas fa-save"></i> Create Challan & Bill';
+            }
+        }
+
+        // ====== NAVIGATION ======
+        function showPage(pageId) {
+            document.querySelectorAll('.page-section').forEach(page => page.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+
+            document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active'));
+            const activeLink = document.querySelector(`.nav-link[data-page="${pageId}"]`);
+            if (activeLink) activeLink.classList.add('active');
+        }
+
+        // ====== TABLE MANAGEMENT ======
+        function addNewRow() {
+            rowCounter++;
+            const tableBody = document.getElementById('itemsTableBody');
+            const newRow = document.createElement('tr');
+            newRow.innerHTML = `
+                <td style="text-align:center;">${rowCounter}</td>
+                <td><input type="text" class="table-input" placeholder="Order No"></td>
+                <td><input type="text" class="table-input" placeholder="Colour"></td>
+                <td><input type="text" class="table-input" placeholder="Measurement"></td>
+                <td>
+                    <select class="table-select uom-select" onchange="calculateAmount(this)" style="width:100%;">
+                        <option value="">UoM</option>
+                        <option value="kg">Kg</option>
+                        <option value="yds">Yds</option>
+                        <option value="sample">Sample</option>
+                        <option value="pcs">Pcs</option>
+                        <option value="mtr">Mtr</option>
+                    </select>
+                </td>
+                <td><input type="number" step="0.01" class="table-input rowkg-input" placeholder="0.00" oninput="calculateProcessLoss(this)"></td>
+                <td><input type="number" step="0.01" class="table-input kg-input" placeholder="0.00" oninput="calculateAmount(this)"></td>
+                <td><input type="number" step="0.01" class="table-input yds-input" placeholder="0.00" oninput="calculateAmount(this)"></td>
+                <td><input type="number" class="table-input bag-input" placeholder="0" oninput="calculateTotal()"></td>
+                <td><input type="number" step="0.01" class="table-input rate-input" placeholder="0.00" oninput="calculateAmount(this)"></td>
+                <td><input type="number" step="0.01" class="table-input amount-input" placeholder="0.00" readonly></td>
+                <td>
+                    <select class="table-select currency-select" onchange="updateRowCurrency(this)" style="width:100%;">
+                        <option value="USD">USD</option>
+                        <option value="BDT">BDT</option>
+                    </select>
+                </td>
+                <td><input type="text" class="table-input processloss-input" placeholder="0.00%" readonly style="background:#f0fdf4;color:#059669;font-weight:700;"></td>
+                <td><input type="text" class="table-input remarks-input" placeholder="Remarks"></td>
+                <td><button type="button" class="remove-row-btn" onclick="removeRow(this)"><i class="fas fa-trash"></i></button></td>`;
+            tableBody.appendChild(newRow);
+        }
+
+        function removeRow(button) {
+            button.closest('tr').remove();
+            updateRowNumbers();
+            calculateTotal();
+        }
+
+        function updateRowNumbers() {
+            const rows = document.querySelectorAll('#itemsTableBody tr');
+            rows.forEach((row, index) => {
+                row.cells[0].textContent = index + 1;
+            });
+            rowCounter = rows.length;
+        }
+
+        function calculateAmount(input) {
+            const row = input.closest('tr');
+            const uom = row.querySelector('.uom-select').value;
+            const kg = parseFloat(row.querySelector('.kg-input').value) || 0;
+            const yds = parseFloat(row.querySelector('.yds-input').value) || 0;
+            const rate = parseFloat(row.querySelector('.rate-input').value) || 0;
+
+            let amount = 0;
+            if (uom === 'kg') amount = kg * rate;
+            else if (uom === 'yds') amount = yds * rate;
+            else if (uom === 'sample') amount = rate;
+            else amount = (kg + yds) * rate;
+
+            row.querySelector('.amount-input').value = amount.toFixed(2);
+
+            // Also update Process Loss when Kg changes
+            updateRowProcessLoss(row);
+            calculateTotal();
+        }
+
+        // ====== CALCULATE PROCESS LOSS ======
+        function calculateProcessLoss(input) {
+            const row = input.closest('tr');
+            updateRowProcessLoss(row);
+            calculateTotal();
+        }
+
+        function updateRowProcessLoss(row) {
+            const rowKg = parseFloat(row.querySelector('.rowkg-input').value) || 0;
+            const kg = parseFloat(row.querySelector('.kg-input').value) || 0;
+            const processLossInput = row.querySelector('.processloss-input');
+
+            if (rowKg > 0) {
+                const processLoss = ((rowKg - kg) / rowKg * 100);
+                processLossInput.value = processLoss.toFixed(2) + '%';
+            } else {
+                processLossInput.value = '';
+            }
+        }
+
+        function calculateTotal() {
+            let totalAmount = 0, totalKg = 0, totalRowKg = 0, totalYds = 0, totalBag = 0;
+
+            document.querySelectorAll('.amount-input').forEach(input => { totalAmount += parseFloat(input.value) || 0; });
+            document.querySelectorAll('.rowkg-input').forEach(input => { totalRowKg += parseFloat(input.value) || 0; });
+            document.querySelectorAll('.kg-input').forEach(input => { totalKg += parseFloat(input.value) || 0; });
+            document.querySelectorAll('.yds-input').forEach(input => { totalYds += parseFloat(input.value) || 0; });
+            document.querySelectorAll('.bag-input').forEach(input => { totalBag += parseInt(input.value) || 0; });
+
+            document.getElementById('totalAmount').textContent = totalAmount.toFixed(2);
+            document.getElementById('totalRowKg').textContent = totalRowKg.toFixed(2);
+            document.getElementById('totalKg').textContent = totalKg.toFixed(2);
+            document.getElementById('totalYds').textContent = totalYds.toFixed(2);
+            document.getElementById('totalBag').textContent = totalBag;
+
+            // Calculate average process loss
+            if (totalRowKg > 0) {
+                const avgLoss = ((totalRowKg - totalKg) / totalRowKg * 100).toFixed(2);
+                document.getElementById('avgProcessLoss').textContent = avgLoss;
+            } else {
+                document.getElementById('avgProcessLoss').textContent = '0.00';
+            }
+        }
+
+        function updateCurrency() {
+            const currencySelect = document.getElementById('currencySelect');
+            const currencySymbol = document.getElementById('currencySymbol');
+            currencySymbol.textContent = currencySelect.value === 'USD' ? '$' : '\u09F3';
+        }
+
+        function updateRowCurrency(select) {
+            calculateTotal();
+        }
+
+        // ====== EXPORT TO EXCEL ======
+        function exportToExcel() {
+            if (filteredRecords.length === 0) {
+                alert('No records found! First filter some data and click "Show Data".');
+                return;
+            }
+
+            const wb = XLSX.utils.book_new();
+            const detailsData = [
+                [''],
+                ['GMS COMPOSITE KNITTING IND LTD'],
+                ['Sardagonj, Kashimpur, Gazipur'],
+                ['Phone: +880-2-9291234 | Email: info@gmsbd.com'],
+                [''],
+                ['DETAILED ITEMS REPORT'],
+                [''],
+                ['Report Generated:', new Date().toLocaleDateString('en-GB') + ' at ' + new Date().toLocaleTimeString()],
+                ['Total Records:', filteredRecords.length],
+                ['Date Filter:', (document.getElementById('fromDate').value || 'All') + ' to ' + (document.getElementById('toDate').value || 'All')],
+                [''],
+                ['Challan No', 'Bill No', 'Party Name', 'Date', 'SL', 'Order No', 'Colour', 'Measurement', 'UoM', 'Row KG', 'Kg', 'Yds', 'Bag', 'Rate', 'Amount', 'Currency', 'Process Loss', 'Remarks']
+            ];
+
+            filteredRecords.forEach(record => {
+                if (record.items && record.items.length > 0) {
+                    record.items.forEach((item, index) => {
+                        detailsData.push([
+                            record.challanNumber,
+                            record.billNumber,
+                            record.partyName,
+                            new Date(record.date).toLocaleDateString('en-GB'),
+                            index + 1,
+                            item.orderNo || '-',
+                            item.colour || '-',
+                            item.measurement || '-',
+                            item.uom || '-',
+                            item.rowKg ? parseFloat(item.rowKg).toFixed(2) : '-',
+                            item.kg ? parseFloat(item.kg).toFixed(2) : '-',
+                            item.yds ? parseFloat(item.yds).toFixed(2) : '-',
+                            item.bag || '-',
+                            item.rate ? parseFloat(item.rate).toFixed(2) : '-',
+                            item.amount ? parseFloat(item.amount).toFixed(2) : '-',
+                            item.currency || record.currency,
+                            item.processLoss || '-',
+                            item.remarks || '-'
+                        ]);
+                    });
+                } else {
+                    detailsData.push([record.challanNumber, record.billNumber, record.partyName, new Date(record.date).toLocaleDateString('en-GB'), '-', '-', '-', '-', '-', '-', '-', '-', '-', '-', '-', '-', '-', 'No items']);
+                }
+            });
+
+            const detailsWs = XLSX.utils.aoa_to_sheet(detailsData);
+            detailsWs['!cols'] = [
+                {wch:15},{wch:15},{wch:25},{wch:12},{wch:5},{wch:15},{wch:15},{wch:15},{wch:8},{wch:10},{wch:10},{wch:10},{wch:8},{wch:10},{wch:12},{wch:8},{wch:12},{wch:20}
+            ];
+            XLSX.utils.book_append_sheet(wb, detailsWs, 'Detailed Report');
+            const today = new Date().toISOString().slice(0, 10);
+            XLSX.writeFile(wb, `GMS_Challan_Report_${today}.xlsx`);
+        }
+
+        // ====== RESET FORM ======
+        function resetForm() {
+            document.getElementById('challanForm').reset();
+            const tableBody = document.getElementById('itemsTableBody');
+            tableBody.innerHTML = `
+                <tr>
+                    <td style="text-align:center;">1</td>
+                    <td><input type="text" class="table-input" placeholder="Order No"></td>
+                    <td><input type="text" class="table-input" placeholder="Colour"></td>
+                    <td><input type="text" class="table-input" placeholder="Measurement"></td>
+                    <td>
+                        <select class="table-select uom-select" onchange="calculateAmount(this)" style="width:100%;">
+                            <option value="">UoM</option>
+                            <option value="kg">Kg</option>
+                            <option value="yds">Yds</option>
+                            <option value="sample">Sample</option>
+                            <option value="pcs">Pcs</option>
+                            <option value="mtr">Mtr</option>
+                        </select>
+                    </td>
+                    <td><input type="number" step="0.01" class="table-input rowkg-input" placeholder="0.00" oninput="calculateProcessLoss(this)"></td>
+                    <td><input type="number" step="0.01" class="table-input kg-input" placeholder="0.00" oninput="calculateAmount(this)"></td>
+                    <td><input type="number" step="0.01" class="table-input yds-input" placeholder="0.00" oninput="calculateAmount(this)"></td>
+                    <td><input type="number" class="table-input bag-input" placeholder="0" oninput="calculateTotal()"></td>
+                    <td><input type="number" step="0.01" class="table-input rate-input" placeholder="0.00" oninput="calculateAmount(this)"></td>
+                    <td><input type="number" step="0.01" class="table-input amount-input" placeholder="0.00" readonly></td>
+                    <td>
+                        <select class="table-select currency-select" onchange="updateRowCurrency(this)" style="width:100%;">
+                            <option value="USD">USD</option>
+                            <option value="BDT">BDT</option>
+                        </select>
+                    </td>
+                    <td><input type="text" class="table-input processloss-input" placeholder="0.00%" readonly style="background:#f0fdf4;color:#059669;font-weight:700;"></td>
+                    <td><input type="text" class="table-input remarks-input" placeholder="Remarks"></td>
+                    <td><button type="button" class="remove-row-btn" onclick="removeRow(this)"><i class="fas fa-trash"></i></button></td>
+                </tr>`;
+            rowCounter = 1;
+            calculateTotal();
+            setCurrentDate();
+            if (editingRecordId) cancelEdit();
+        }
+    </script>
+</body>
+
+</html>
